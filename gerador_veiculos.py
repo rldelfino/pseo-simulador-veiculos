@@ -1008,8 +1008,33 @@ SCRIPT_AJUSTA_TOOLTIPS = '''
     </script>'''.strip('\\n')
 
 
+def bloco_outros_creditos():
+    """Links no corpo (não no rodapé) para os outros simuladores: leva visitante e rastreador aos produtos novos."""
+    return '''<section class="max-w-5xl mx-auto px-4 sm:px-6 mt-12" aria-labelledby="t-outros">
+        <h2 id="t-outros" class="text-white font-bold text-lg mb-4">Outros créditos para o seu caso</h2>
+        <div class="grid gap-4 md:grid-cols-3">
+            <a href="https://autoequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="autoequity" class="block bg-white/5 border border-white/10 rounded-xl p-5 hover:border-sky-500/30 transition-colors">
+                <h3 class="text-sky-400 font-bold text-sm">Auto Equity: crédito com veículo em garantia</h3>
+                <p class="text-slate-300 text-sm font-light leading-relaxed mt-2">Já tem um carro? Veja a parcela fixa estimada, até 80% do valor do veículo.</p>
+                <span class="block mt-3 text-slate-400 text-[10px] tracking-widest uppercase">Simular Auto Equity →</span>
+            </a>
+            <a href="https://emprestimo.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="emprestimo" class="block bg-white/5 border border-white/10 rounded-xl p-5 hover:border-sky-500/30 transition-colors">
+                <h3 class="text-sky-400 font-bold text-sm">Empréstimo pessoal com crédito do cartão</h3>
+                <p class="text-slate-300 text-sm font-light leading-relaxed mt-2">Precisa de um valor menor? De R$ 300 a R$ 5.000, de 2 a 12 vezes na fatura, com IOF e CET na tela.</p>
+                <span class="block mt-3 text-slate-400 text-[10px] tracking-widest uppercase">Simular o empréstimo →</span>
+            </a>
+            <a href="https://homeequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="homeequity" class="block bg-white/5 border border-white/10 rounded-xl p-5 hover:border-sky-500/30 transition-colors">
+                <h3 class="text-sky-400 font-bold text-sm">Home Equity: crédito com imóvel em garantia</h3>
+                <p class="text-slate-300 text-sm font-light leading-relaxed mt-2">Já tem um imóvel? Veja a parcela estimada, até 60% do valor e até 20 anos.</p>
+                <span class="block mt-3 text-slate-400 text-[10px] tracking-widest uppercase">Simular Home Equity →</span>
+            </a>
+        </div>
+    </section>
+    '''
+
+
 def render_footer():
-    return f'''<footer class="border-t border-white/5 mt-16 py-8">
+    return f'''{bloco_outros_creditos()}<footer class="border-t border-white/5 mt-16 py-8">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-400 leading-relaxed">
             <p><a href="https://www.datalabglobal.com/" class="underline hover:text-sky-400">Datalab Global</a> — simulações educativas de financiamento de veículos, não são uma oferta de crédito nem substituem a proposta oficial do banco.</p>
             <p class="mt-1">Taxas com base em dados reais do Banco Central do Brasil (Relatório de Taxas de Juros por Instituição Financeira). CET estimado inclui IOF (alíquota de lei), tarifa de registro de contrato e seguro prestamista típicos de mercado — a taxa final de cada cliente varia com relacionamento bancário, histórico de crédito e seguradora escolhida.</p>
