@@ -215,6 +215,15 @@ HOME_MAIN = """  <section class="hero">
   </div>
   <p class="hint kpn" id="k-nota">Estimativa, não é oferta. Taxas dos bancos: Banco Central, semana de @@PERIODO@@.</p>
 
+  <section class="blk" aria-labelledby="t-outros">
+    <h2 id="t-outros">Outros créditos para o seu caso</h2>
+    <div class="cols3">
+      <a class="card" href="https://autoequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="autoequity"><h3>Auto Equity: crédito com veículo em garantia</h3><p>Já tem um carro? Veja a parcela fixa estimada, até 80% do valor do veículo.</p><span class="go">Simular Auto Equity →</span></a>
+      <a class="card" href="https://emprestimo.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="emprestimo"><h3>Empréstimo pessoal com crédito do cartão</h3><p>Precisa de um valor menor? De R$ 300 a R$ 5.000, de 2 a 12 vezes na fatura, com IOF e CET na tela.</p><span class="go">Simular o empréstimo →</span></a>
+      <a class="card" href="https://homeequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="homeequity"><h3>Home Equity: crédito com imóvel em garantia</h3><p>Já tem um imóvel? Veja a parcela estimada, até 60% do valor e até 20 anos.</p><span class="go">Simular Home Equity →</span></a>
+    </div>
+  </section>
+
   <section class="band fatos" aria-label="Taxas dos bancos que acompanhamos">
     <div class="fatos-g">
       <div><b class="num">@@FATO_BANCOS@@</b><span>bancos e financeiras acompanhados</span></div>
