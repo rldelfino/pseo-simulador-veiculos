@@ -3596,7 +3596,11 @@ def gerar_index(data_atualizacao, versoes_assets=None):
 
     schema_breadcrumb = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
-        "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Datalab Global", "item": url_home}],
+        # O Google exige pelo menos 2 itens: com 1 só, o bloco é inválido.
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Datalab Global", "item": "https://www.datalabglobal.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Financiamento de veículos", "item": url_home},
+        ],
     }
     schema_website = {
         "@context": "https://schema.org", "@type": "WebSite",
