@@ -3146,7 +3146,7 @@ function calcular(ajustarEntrada) {
   if (fin <= 0 || !meses) { ['parcela','total','juros','fin'].forEach(function (id) { el(id).textContent = '–'; }); return; }
   var r = calcularFinanciamento(fin, meses, b.taxaAm);
   el('parcela').textContent = fmt.format(r.parcela); el('total').textContent = fmt.format(r.total); el('juros').textContent = fmt.format(r.juros); el('fin').textContent = fmt.format(fin);
-  el('nota').textContent = 'Taxa média: ' + b.nome + ', ' + b.taxaAm.toFixed(2).replace('.', ',') + '% a.m. (Banco Central, __DATA_BR__).';
+  el('nota').textContent = 'Taxa média: ' + b.nome + ', ' + b.taxaAm.toFixed(2).replace('.', ',') + '% a.m. (__FONTE__).';
 }
 el('cat').addEventListener('change', function () { el('valor').value = VALOR_PADRAO[el('cat').value]; preencherBancos(); preencherPrazos(); calcular(true); });
 el('banco').addEventListener('change', function () { preencherPrazos(); calcular(false); });
@@ -3161,7 +3161,9 @@ el('valor').value = VALOR_PADRAO.novo; preencherBancos(); preencherPrazos(); cal
 
 def gerar_embed(pasta_saida, data_atualizacao):
     """/embed: simulador mínimo, sem dependências, pra ser usado em <iframe>."""
-    data_br = date.fromisoformat(data_atualizacao).strftime('%d/%m/%Y')
+    # O rótulo traz a janela do Banco Central de onde vem a taxa, não a data em que nós atualizamos (eram 30/11 e 09 a 13/11).
+    periodo = periodo_taxa_bacen()
+    fonte = "Banco Central, " + periodo if periodo else "Banco Central"
     bancos = [{"chave": b, "nome": d["nome_exibicao"], "taxaAm": d["taxa_am"], "taxaAa": d["taxa_aa"],
                "prazoMax": d["prazo_max"], "cats": list(d["aplica_a"])} for b, d in BANCOS_VEICULOS.items()]
     entrada = {c: entrada_minima(c) for c in CATEGORIAS}
@@ -3169,7 +3171,7 @@ def gerar_embed(pasta_saida, data_atualizacao):
                   .replace("__JS_CALCULO__", _JS_CALCULO_EMBED)
                   .replace("__BANCOS_JSON__", json.dumps(bancos, ensure_ascii=False))
                   .replace("__ENTRADA_JSON__", json.dumps(entrada))
-                  .replace("__DOMINIO__", DOMINIO).replace("__DATA_BR__", data_br))
+                  .replace("__DOMINIO__", DOMINIO).replace("__FONTE__", fonte))
     with open(os.path.join(pasta_saida, "embed.html"), "w", encoding="utf-8") as f:
         f.write(html_embed)
 
@@ -3186,7 +3188,7 @@ def gerar_pagina_incorporar(pasta_saida, data_atualizacao):
         ("Preciso me cadastrar ou usar alguma biblioteca?",
          "Não. É um iframe: sem cadastro, sem chave de API, sem JavaScript no seu site e sem cookies."),
         ("Quais veículos e bancos o simulador cobre?",
-         "Carro novo, carro usado e moto, com os bancos que acompanhamos em cada categoria, usando a taxa média mensal de cada um segundo o Banco Central. É atualizado por nós toda semana."),
+         "Carro novo, carro usado e moto, com os bancos que acompanhamos em cada categoria, usando a última taxa média semanal divulgada de cada um pelo Banco Central. É atualizado por nós toda semana."),
         ("O que o simulador calcula?",
          "A parcela fixa (tabela Price), o total das parcelas, os juros totais e o valor financiado, respeitando a entrada mínima da categoria e o prazo máximo de cada banco. Não inclui IOF, tarifas nem seguros."),
     ]

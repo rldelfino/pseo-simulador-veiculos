@@ -192,3 +192,13 @@ def test_cada_guia_recebe_varios_links_contextuais_e_paginas_novas_sao_alcancave
         assert recebidos >= 2, (art["slug"], recebidos)  # com 49 páginas no sitemap (era ~1.000), cada guia recebe link de pelo menos 2
     for destino in ("incorporar", "imprensa"):
         assert f'href="{destino}"' in textos["index.html"] or f'href="/{destino}"' in textos["index.html"], destino  # rodapé da home
+
+
+@pytest.mark.skipif(not gerada, reason="paginas_seo/ não gerada")
+def test_embed_rotula_a_taxa_com_a_janela_do_banco_central_e_nao_com_a_data_da_atualizacao():
+    """O rótulo dizia 'Banco Central, 30/11/2026' (data da nossa atualização) para uma taxa da janela de 09 a 13/11."""
+    from gerador_veiculos import periodo_taxa_bacen
+    html = open(os.path.join(PASTA_SAIDA, "embed.html"), encoding="utf-8").read()
+    periodo = periodo_taxa_bacen()
+    assert "__FONTE__" not in html and "__DATA_BR__" not in html
+    assert ("(Banco Central, " + periodo + ")" in html) if periodo else ("(Banco Central)" in html)
