@@ -2429,6 +2429,13 @@ Calcula parcela (Tabela Price), CET estimado e economia de juros com amortizaç�
 - Metodologia: {DOMINIO}/metodologia
 - Guias: {DOMINIO}/aprenda
 
+## Outros simuladores da Datalab Global (gratuitos)
+- [Financiamento imobiliário](https://simulador.datalabglobal.com/): parcela SAC e Price com a taxa de cada banco.
+- [Empréstimo pessoal com crédito do cartão](https://emprestimo.datalabglobal.com/): de R$ 300 a R$ 5.000, em 2 a 12 vezes na fatura, com IOF e CET.
+- [Home Equity (crédito com imóvel em garantia)](https://homeequity.datalabglobal.com/): parcela e custo total estimados.
+- [Auto Equity (crédito com veículo em garantia)](https://autoequity.datalabglobal.com/): parcela e custo total estimados.
+- [Empréstimo para condomínios](https://condominio.datalabglobal.com/): parcela do condomínio e valor por unidade.
+
 ## Como citar
 Datalab Global ({DOMINIO}/), taxas do Banco Central compiladas em {data_br}.
 
@@ -4289,7 +4296,14 @@ Páginas por banco (carro novo e usado, e moto): {total_paginas}
 - [Sitemap completo]({DOMINIO}/sitemap.xml)
 
 ## Sobre os dados
-Taxa de juros e prazo máximo são específicos de cada instituição e categoria de veículo. Prazo máximo e entrada mínima seguem convenção geral de mercado (ainda não confirmada banco a banco em fonte oficial — ver bancos_veiculos.py). Cada página de simulação (padrão de URL: /financiamento-{{categoria}}-{{banco}}-{{valor}}-mil-{{prazo}}-meses) traz parcela, CET e tabela de amortização completa para o cenário daquele banco/valor/prazo específico. As taxas são simulações representativas, não uma cotação — a taxa final de cada cliente depende de fatores fora do nosso controle (relacionamento bancário, histórico de crédito, seguradora escolhida).
+A taxa de juros é a média contratada de cada instituição, segundo o Banco Central, que publica uma só modalidade para veículos (a mesma taxa vale para carro novo, usado e moto). Prazo máximo e entrada mínima seguem convenção geral de mercado, ainda não confirmada banco a banco em fonte oficial. Cada banco tem página própria por categoria (endereços no sitemap, no formato /hub-{{banco}}-carro-novo, -carro-usado ou -moto), com parcela, CET e amortização. As taxas são simulações representativas, não uma cotação — a taxa final de cada cliente depende de fatores fora do nosso controle (relacionamento bancário, histórico de crédito, seguradora escolhida).
+
+## Outros simuladores da Datalab Global (gratuitos)
+- [Financiamento imobiliário](https://simulador.datalabglobal.com/): parcela SAC e Price com a taxa de cada banco.
+- [Empréstimo pessoal com crédito do cartão](https://emprestimo.datalabglobal.com/): de R$ 300 a R$ 5.000, em 2 a 12 vezes na fatura, com IOF e CET.
+- [Home Equity (crédito com imóvel em garantia)](https://homeequity.datalabglobal.com/): parcela e custo total estimados.
+- [Auto Equity (crédito com veículo em garantia)](https://autoequity.datalabglobal.com/): parcela e custo total estimados.
+- [Empréstimo para condomínios](https://condominio.datalabglobal.com/): parcela do condomínio e valor por unidade.
 """
 
 
