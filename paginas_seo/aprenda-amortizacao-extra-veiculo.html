@@ -12,7 +12,7 @@
     <link rel="icon" href="favicon-192.png?v=20261120" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261120">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="ba3c0b88-59e8-47dd-866d-0b05e5e7dae9" data-domains="veiculos.datalabglobal.com" data-do-not-track="true"></script>
-    <script defer src="/medicao.js?v=20261201111637"></script>
+    <script defer src="/medicao.js?v=20261201140304"></script>
     <link rel="alternate" type="application/atom+xml" title="Taxas de financiamento de veículos" href="/feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Amortização extra no financiamento de veículo">
     <meta name="twitter:description" content="Como um pagamento extra reduz o saldo devedor do financiamento de veículo, encurta o prazo ou diminui a parcela e economiza juros.">
-    <link rel="stylesheet" href="styles.css?v=20261201111637">
+    <link rel="stylesheet" href="styles.css?v=20261201140304">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
@@ -66,10 +66,36 @@
             <div class="border-t border-white/10 pt-6"><h2 class="font-serif text-xl text-white mb-3">Fontes e referências</h2><ul class="list-disc pl-6 space-y-1 text-sm"><li><a href="https://www.procon.sp.gov.br/wp-content/uploads/2026/01/CDC-2026-site.pdf" target="_blank" rel="noopener" class="text-sky-400 underline">Código de Defesa do Consumidor (Lei 8.078/1990), art. 52, § 2º: liquidação antecipada do débito com redução proporcional dos juros (texto publicado pelo Procon-SP)</a></li></ul></div>
         </div>
         <p class="text-xs text-slate-400 mt-4">Texto atualizado em 14/11/2026. Conteúdo educativo da Datalab Global (<a href="/sobre" class="underline">quem somos</a> · <a href="/metodologia" class="underline">como calculamos</a>); não é recomendação de crédito.</p>
+        <div class="mt-8"><link rel="stylesheet" href="/mini.css?v=3232e27e55">
+<section class="mini" id="simule" aria-labelledby="mini-titulo" data-mini data-destaque="parcela">
+<h2 id="mini-titulo">Faça a conta com os seus números</h2>
+<p class="mini-lead">Sem CPF e sem cadastro: a conta é feita no seu navegador.</p>
+<div class="mini-corpo">
+<form class="mini-campos" autocomplete="off">
+<fieldset class="mini-campo mini-largo mini-opcoes"><legend>Tipo</legend><label><input type="radio" name="tipo" value="novo" checked> Carro novo</label><label><input type="radio" name="tipo" value="usado"> Carro usado</label><label><input type="radio" name="tipo" value="moto"> Moto</label></fieldset>
+<label class="mini-campo mini-largo"><span>Banco</span><select name="banco"><option value="media">Média dos bancos (2,02% a.m.)</option><option value="Caixa">Caixa (1,01% a.m.)</option><option value="Banco do Brasil">Banco do Brasil (1,06% a.m.)</option><option value="Bradesco">Bradesco (1,71% a.m.)</option><option value="Banco Inter">Banco Inter (1,74% a.m.)</option><option value="Santander">Santander (1,92% a.m.)</option><option value="C6 Bank">C6 Bank (1,99% a.m.)</option><option value="Itau">Itaú (2,11% a.m.)</option><option value="BV Financeira">BV Financeira (2,27% a.m.)</option><option value="Banco Pan">Banco Pan (2,97% a.m.)</option><option value="Omni Financeira">Omni Financeira (3,43% a.m.)</option></select></label>
+<label class="mini-campo mini-largo"><span>Valor do veículo (R$)</span><input name="valor" inputmode="numeric" value="80.000"><small data-m="valor-dica">de R$ 30.000 a R$ 400.000</small></label>
+<label class="mini-campo"><span>Entrada (R$)</span><input name="entrada" inputmode="numeric" value="16.000"><small data-m="entrada-dica">mínima: R$ 16.000 (20%)</small></label>
+<label class="mini-campo"><span>Prazo (meses)</span><input name="prazo" inputmode="numeric" value="48"><small data-m="prazo-dica">de 12 a 60 meses</small></label>
+</form>
+<div class="mini-res">
+<p class="mini-kicker" data-m="kicker">Parcela estimada</p>
+<p class="mini-grande" data-m="grande" aria-live="polite">R$ 2.095,44</p>
+<p class="mini-sub" data-m="sub">em 48 meses, parcela fixa (Tabela Price)</p>
+<dl><div><dt>Total das parcelas</dt><dd data-m="total">R$ 100.581</dd></div><div><dt>CET estimado ao ano</dt><dd data-m="cet">30,41%</dd></div><div><dt>Renda de referência</dt><dd data-m="terceiro">R$ 7.000</dd></div></dl>
+<a class="mini-link" data-m="link" href="/?tipo=novo&amp;valor=80000&amp;entrada=16000&amp;prazo=48#simulador">Abrir a simulação completa (amortização e outros bancos) →</a>
+</div>
+</div>
+<p class="mini-nota">Taxa usada: <span data-m="taxa">2,02% ao mês (média simples dos bancos, Banco Central, 09/11 a 13/11/2026)</span>. Estimativa, não é oferta nem análise de crédito. O CET considera IOF, registro e seguro estimados; a renda é a parcela dividida por 30%. <a href="/metodologia">Como calculamos</a>.</p>
+<script type="application/json" class="mini-dados">{"entradaMin":{"novo":0.2,"usado":0.3,"moto":0.3},"valores":{"novo":{"min":30000,"max":400000,"passo":5000,"padrao":80000},"usado":{"min":15000,"max":250000,"passo":5000,"padrao":50000},"moto":{"min":5000,"max":80000,"passo":1000,"padrao":18000}},"bancos":{"novo":[{"k":"Caixa","n":"Caixa","am":1.01,"aa":12.75,"pm":60},{"k":"Banco do Brasil","n":"Banco do Brasil","am":1.06,"aa":13.51,"pm":60},{"k":"Bradesco","n":"Bradesco","am":1.71,"aa":22.52,"pm":60},{"k":"Banco Inter","n":"Banco Inter","am":1.74,"aa":22.99,"pm":60},{"k":"Santander","n":"Santander","am":1.92,"aa":25.62,"pm":60},{"k":"C6 Bank","n":"C6 Bank","am":1.99,"aa":26.62,"pm":60},{"k":"Itau","n":"Itaú","am":2.11,"aa":28.4,"pm":60},{"k":"BV Financeira","n":"BV Financeira","am":2.27,"aa":30.94,"pm":60},{"k":"Banco Pan","n":"Banco Pan","am":2.97,"aa":42.14,"pm":60},{"k":"Omni Financeira","n":"Omni Financeira","am":3.43,"aa":49.95,"pm":60}],"usado":[{"k":"Caixa","n":"Caixa","am":1.01,"aa":12.75,"pm":60},{"k":"Banco do Brasil","n":"Banco do Brasil","am":1.06,"aa":13.51,"pm":60},{"k":"Bradesco","n":"Bradesco","am":1.71,"aa":22.52,"pm":60},{"k":"Banco Inter","n":"Banco Inter","am":1.74,"aa":22.99,"pm":60},{"k":"Santander","n":"Santander","am":1.92,"aa":25.62,"pm":60},{"k":"C6 Bank","n":"C6 Bank","am":1.99,"aa":26.62,"pm":60},{"k":"Itau","n":"Itaú","am":2.11,"aa":28.4,"pm":60},{"k":"BV Financeira","n":"BV Financeira","am":2.27,"aa":30.94,"pm":60},{"k":"Banco Pan","n":"Banco Pan","am":2.97,"aa":42.14,"pm":60},{"k":"Omni Financeira","n":"Omni Financeira","am":3.43,"aa":49.95,"pm":60}],"moto":[{"k":"Caixa","n":"Caixa","am":1.01,"aa":12.75,"pm":60},{"k":"Banco do Brasil","n":"Banco do Brasil","am":1.06,"aa":13.51,"pm":60},{"k":"Bradesco","n":"Bradesco","am":1.71,"aa":22.52,"pm":60},{"k":"Banco Inter","n":"Banco Inter","am":1.74,"aa":22.99,"pm":60},{"k":"Santander","n":"Santander","am":1.92,"aa":25.62,"pm":60},{"k":"C6 Bank","n":"C6 Bank","am":1.99,"aa":26.62,"pm":60},{"k":"Itau","n":"Itaú","am":2.11,"aa":28.4,"pm":60},{"k":"BV Financeira","n":"BV Financeira","am":2.27,"aa":30.94,"pm":60},{"k":"Banco Honda","n":"Banco Honda","am":2.46,"aa":33.78,"pm":48},{"k":"Banco Yamaha","n":"Banco Yamaha","am":2.63,"aa":36.56,"pm":48},{"k":"Banco Pan","n":"Banco Pan","am":2.97,"aa":42.14,"pm":60},{"k":"Omni Financeira","n":"Omni Financeira","am":3.43,"aa":49.95,"pm":60}]},"periodo":"09/11 a 13/11/2026"}</script>
+</section>
+<script defer src="/calculo.js?v=20261201140304"></script>
+<script defer src="/mini.js?v=400125f100"></script></div>
         <div class="flex flex-wrap gap-3 mt-8">
             <a href="comparador-carro-novo" class="bg-sky-500 hover:bg-sky-400 text-slate-950 px-6 py-3 rounded-full font-bold text-sm transition-all">Simular meu financiamento</a>
             <a href="aprenda" class="border border-white/10 hover:border-sky-500/50 px-6 py-3 rounded-full font-bold text-sm transition-all">Ver todos os artigos</a>
         </div>
+        <section class="mt-10"><h2 class="font-serif text-xl font-bold mb-2">Leia também</h2><ul class="text-sm space-y-2 list-disc list-inside text-slate-300"><li><a href="aprenda-financiamento-x-consorcio-veiculo" class="text-sky-400 underline hover:text-sky-300">Financiamento x Consórcio de veículo: qual a diferença</a></li><li><a href="aprenda-quitacao-antecipada-financiamento-veiculo" class="text-sky-400 underline hover:text-sky-300">Quitar o financiamento do veículo antes do prazo: você tem desconto nos juros</a></li><li><a href="aprenda-portabilidade-financiamento-veiculo" class="text-sky-400 underline hover:text-sky-300">Portabilidade do financiamento de veículo: dá para trocar de banco?</a></li><li><a href="aprenda-score-e-taxa-financiamento-veiculo" class="text-sky-400 underline hover:text-sky-300">Score de crédito e a taxa do financiamento de veículo</a></li></ul></section>
     </main>
     <section class="max-w-5xl mx-auto px-4 sm:px-6 mt-12" aria-labelledby="t-outros">
         <h2 id="t-outros" class="text-white font-bold text-lg mb-4">Outros créditos para o seu caso</h2>
