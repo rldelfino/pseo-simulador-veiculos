@@ -1,0 +1,28 @@
+/* Mini simulador das páginas internas (mini.py + mini.js). Classes próprias, sem depender do build do Tailwind. */
+.mini{background:rgba(15,23,42,.7);border:1px solid rgba(14,165,233,.35);border-radius:18px;padding:20px;margin:0 0 32px;color:#f8fafc;scroll-margin-top:96px;text-align:left}
+.mini h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;line-height:1.25;margin:0}
+.mini-lead{color:#a3b1c6;font-size:13px;margin:4px 0 16px}
+.mini-corpo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
+.mini-campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini-campo{display:flex;flex-direction:column;gap:5px;border:0;padding:0;margin:0;min-width:0}
+.mini-largo{grid-column:1/-1}
+.mini-campo>span,.mini-campo legend{font-size:13px;font-weight:600;padding:0;margin:0}
+.mini-campo legend{margin-bottom:5px}
+.mini-campo input:not([type=radio]),.mini-campo select{width:100%;min-width:0;min-height:48px;background:#020617;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:0 12px;color:#f8fafc;font:inherit;font-size:16px}
+.mini-campo input:focus-visible,.mini-campo select:focus-visible{outline:2px solid #0ea5e9;outline-offset:1px}
+.mini-campo small{font-size:11px;color:#8a99ae;line-height:1.35}
+.mini-opcoes{flex-direction:row;flex-wrap:wrap;align-content:flex-start}
+.mini-opcoes label{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-right:16px;font-size:14px;cursor:pointer}
+.mini-opcoes input{accent-color:#0ea5e9;width:18px;height:18px}
+.mini-res{background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.25);border-radius:14px;padding:18px}
+.mini-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7dd3fc;margin:0}
+.mini-grande{font-family:'Playfair Display',Georgia,serif;font-size:38px;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.mini-sub{font-size:13px;color:#a3b1c6;margin:0 0 14px}
+.mini-res dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.mini-res dt{font-size:11px;color:#a3b1c6;line-height:1.35}
+.mini-res dd{margin:2px 0 0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.mini-link{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 14px;border-radius:10px;background:#0ea5e9;color:#082f49;font-weight:700;font-size:14px;text-align:center;text-decoration:none}
+.mini-link:hover{background:#38bdf8}
+.mini-nota{font-size:11px;color:#8a99ae;line-height:1.5;margin:14px 0 0}
+.mini-nota a{color:#7dd3fc;text-decoration:underline}
+@media(max-width:760px){.mini{padding:16px}.mini-corpo{grid-template-columns:1fr}.mini-grande{font-size:32px}.mini-res dl{grid-template-columns:1fr 1fr}}
