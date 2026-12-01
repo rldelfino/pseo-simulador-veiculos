@@ -407,3 +407,12 @@ def test_bloco_requisitos_de_aprovacao_e_honesto():
 def test_hubs_e_comparadores_trazem_o_bloco_de_requisitos():
     for nome in ("hub-itau-carro-novo.html", "hub-banco-inter-moto.html", "comparador-carro-novo.html", "comparador-moto.html"):
         assert "Antes de pedir a proposta" in _ler(nome), nome
+
+
+def test_llms_sem_endereco_removido_nem_nome_de_arquivo_e_com_os_outros_simuladores():
+    texto = _ler("llms.txt")
+    assert "bancos_veiculos.py" not in texto and "/financiamento-{categoria}" not in texto
+    assert "/hub-{banco}-carro-novo" in texto
+    for nome in ("llms.txt", "llms-full.txt"):
+        for host in ("simulador", "emprestimo", "homeequity", "autoequity", "condominio"):
+            assert "https://%s.datalabglobal.com/" % host in _ler(nome), (nome, host)

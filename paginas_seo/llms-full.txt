@@ -44,6 +44,13 @@ Calcula parcela (Tabela Price), CET estimado e economia de juros com amortizaç�
 - Metodologia: https://veiculos.datalabglobal.com/metodologia
 - Guias: https://veiculos.datalabglobal.com/aprenda
 
+## Outros simuladores da Datalab Global (gratuitos)
+- [Financiamento imobiliário](https://simulador.datalabglobal.com/): parcela SAC e Price com a taxa de cada banco.
+- [Empréstimo pessoal com crédito do cartão](https://emprestimo.datalabglobal.com/): de R$ 300 a R$ 5.000, em 2 a 12 vezes na fatura, com IOF e CET.
+- [Home Equity (crédito com imóvel em garantia)](https://homeequity.datalabglobal.com/): parcela e custo total estimados.
+- [Auto Equity (crédito com veículo em garantia)](https://autoequity.datalabglobal.com/): parcela e custo total estimados.
+- [Empréstimo para condomínios](https://condominio.datalabglobal.com/): parcela do condomínio e valor por unidade.
+
 ## Como citar
 Datalab Global (https://veiculos.datalabglobal.com/), taxas do Banco Central compiladas em 30/11/2026.
 
