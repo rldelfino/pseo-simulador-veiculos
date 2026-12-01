@@ -91,6 +91,7 @@ from bancos_veiculos import (
 )
 from icones import icone, tooltip
 import lastmod
+import mini
 
 DOMINIO = 'https://veiculos.datalabglobal.com'
 
@@ -1228,6 +1229,79 @@ def html_mais_sobre_banco(categoria, banco_exib):
             f'<ul class="space-y-2 text-sm">{links}</ul></section>')
 
 
+def html_outros_hubs(categoria, banco):
+    """Links entre as páginas de banco (dez/2026): outros bancos do mesmo tipo e o mesmo banco no outro tipo de veículo."""
+    moto = categoria == "moto"
+    atual = "moto" if moto else "novo"
+    outro = "novo" if moto else "moto"
+    nome = lambda k: obter_regra(k)["nome_exibicao"] or k
+    pct = lambda v: f"{v:.2f}".replace(".", ",")
+    veiculo = "moto" if moto else "carro"
+    itens = "".join(
+        f'<li><a href="{slug_hub(atual, k)}" class="text-sky-400 underline hover:text-sky-300">{nome(k)}: taxa para {veiculo}</a>'
+        f' <span class="text-slate-500">{pct(d["taxa_am"])}% a.m.</span></li>'
+        for k, d in sorted(bancos_para_categoria(atual).items(), key=lambda kv: nome(kv[0])) if k != banco)
+    extra = ""
+    if banco in bancos_para_categoria(outro):
+        veiculo_outro = "carro" if moto else "moto"
+        extra = (f'<p class="mt-4 text-sm"><a href="{slug_hub(outro, banco)}" class="text-sky-400 underline hover:text-sky-300">'
+                 f'{nome(banco)}: taxa de financiamento de {veiculo_outro}</a></p>')
+    return (f'<section class="mt-10"><h2 class="font-serif text-xl font-bold mb-3">Taxa de financiamento de {veiculo} em outros bancos</h2>'
+            f'<ul class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">{itens}</ul>{extra}</section>')
+
+
+def html_particularidades(categoria):
+    """Bloco próprio de cada comparador (dez/2026): as três páginas eram quase iguais porque o Banco Central publica uma taxa só."""
+    bancos = bancos_para_categoria(categoria)
+    taxas = [d["taxa_am"] for d in bancos.values()]
+    menor, maior, meio = min(taxas), max(taxas), _mediana(taxas)
+    e_min = entrada_minima(categoria)
+    nome_cat = CATEGORIA_LABEL[categoria].lower()
+    valores = VALORES_POR_CATEGORIA[categoria]
+    linhas = ""
+    for valor in (valores[0], valores[len(valores) // 2], valores[-1]):
+        fin = valor * (1 - e_min)
+        p_menor, p_maior = calcular_pmt_price(fin, 48, menor), calcular_pmt_price(fin, 48, maior)
+        linhas += (f'<tr class="border-t border-white/5"><th scope="row" class="px-3 py-2 text-left font-medium text-white">{formatar_valor_curto(valor)}</th>'
+                   f'<td class="px-3 py-2 text-right whitespace-nowrap">{formatar_reais(p_menor)}</td><td class="px-3 py-2 text-right whitespace-nowrap">{formatar_reais(p_maior)}</td>'
+                   f'<td class="px-3 py-2 text-right whitespace-nowrap">{formatar_reais((p_maior - p_menor) * 48)}</td></tr>')
+    if categoria == "novo":
+        itens = [
+            ("Taxa zero de montadora", "Promoções sem juros costumam pedir entrada alta e prazo curto. Compare o preço à vista com desconto e o CET da proposta antes de escolher."),
+            ("Custos fora da parcela", "Emplacamento, IPVA, licenciamento e seguro do automóvel não entram na conta desta página."),
+            ("Garantia", "O carro fica alienado ao banco até a quitação: para vender antes, é preciso quitar ou transferir a dívida com a concordância do banco."),
+        ]
+    elif categoria == "usado":
+        itens = [
+            ("Idade do carro", "Cada instituição limita o ano de fabricação que aceita, e a proposta para um carro mais antigo pode vir acima da taxa média publicada. Pergunte o limite antes de fechar negócio."),
+            ("Antes de pagar o sinal", "Consulte no Detran do seu estado multas, IPVA em atraso, restrições e financiamento em aberto, confira recall no fabricante e, se puder, peça um laudo cautelar."),
+            ("Transferência", "Reserve dinheiro para a vistoria e as taxas de transferência do Detran: elas não entram na parcela calculada aqui."),
+        ]
+    else:
+        itens = []
+        cet = lambda valor: calcular_cet_veiculo(valor * (1 - e_min), 48, meio)
+        baixo, alto = cet(valores[0]), cet(valores[-1])
+        if baixo - alto >= 0.05:
+            pct = lambda v: f"{v:.2f}".replace(".", ",")
+            itens.append(("Tarifa fixa pesa mais em moto barata",
+                          f"Na mesma taxa ({pct(meio)}% ao mês, a mediana dos bancos), o CET estimado é de {pct(baixo)}% ao ano numa moto de "
+                          f"{formatar_valor_curto(valores[0])} e de {pct(alto)}% numa de {formatar_valor_curto(valores[-1])}, porque a tarifa de registro é um valor fixo."))
+        montadoras = [obter_regra(k)["nome_exibicao"] or k for k in bancos if "honda" in k.lower() or "yamaha" in k.lower()]
+        if montadoras:
+            itens.append(("Banco de montadora", f"A lista inclui {' e '.join(sorted(montadoras))}. Compare o CET deles com o dos demais antes de fechar na concessionária."))
+        itens.append(("Custos fora da parcela", "Emplacamento, IPVA, licenciamento, seguro e equipamento de segurança não entram na conta desta página."))
+    lis = "".join(f'<li><strong class="text-white">{t}.</strong> {d}</li>' for t, d in itens)
+    pct_e = round(e_min * 100)
+    return (f'<section class="mt-10"><h2 class="font-serif text-xl font-bold mb-3">O que muda no financiamento de {nome_cat}</h2>'
+            f'<p class="text-sm text-slate-300 font-light leading-relaxed mb-3">Parcela em 48 meses com {pct_e}% de entrada (a mínima usada aqui para {nome_cat}), '
+            f'na menor e na maior taxa média entre os {len(bancos)} bancos, e quanto essa diferença soma até o fim.</p>'
+            f'<div class="overflow-x-auto rounded-xl border border-white/10 mb-4"><table class="w-full text-xs sm:text-sm text-slate-300">'
+            f'<thead class="text-[10px] uppercase tracking-widest text-slate-400"><tr><th scope="col" class="px-3 py-2 text-left font-medium">Valor</th>'
+            f'<th scope="col" class="px-3 py-2 text-right font-medium">Menor taxa</th><th scope="col" class="px-3 py-2 text-right font-medium">Maior taxa</th>'
+            f'<th scope="col" class="px-3 py-2 text-right font-medium">Diferença total</th></tr></thead><tbody>{linhas}</tbody></table></div>'
+            f'<ul class="space-y-2 text-sm text-slate-300 font-light leading-relaxed list-disc pl-5">{lis}</ul></section>')
+
+
 def html_requisitos_aprovacao(categoria, banco_exib=None):
     """Bloco "Antes de pedir a proposta" (13/nov/2026). Achado real: no painel do parceiro, a maioria
     dos pedidos encerrados foi "cadastro recusado na análise" (17 de 30) ou fora das regras do produto.
@@ -1376,11 +1450,14 @@ def gerar_hub(categoria, banco, banco_exib, paginas_banco, data_atualizacao):
                                                                        schema_webpage(url_canonica, titulo_pagina, meta_description, data_atualizacao)])
     breadcrumb = render_breadcrumb([("Datalab Global", "/"), (label_categoria, href_comparador), (banco_exib, None)])
 
-    corpo = f'''<main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-10 w-full">
+    simulador = mini_simulador(categoria=categoria, fixo=banco, tipos=("novo", "usado") if categoria != "moto" else ("moto",))
+    corpo = f'''<main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 py-6 md:py-10 w-full">
         {breadcrumb}
         <h1 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Financiamento {label_categoria} pelo {banco_exib}</h1>
         <p class="text-white text-lg font-medium mb-3">Taxa do {banco_exib} para {label_categoria.lower()}: {taxa_am_fmt}% ao mês ({taxa_aa_fmt}% ao ano), {ref_longa}.</p>
-        <p class="text-slate-400 text-sm mb-8">Taxa média real: {taxa_am_fmt}% a.m. ({taxa_aa_fmt}% a.a.) · Prazo máximo: {dados_banco['prazo_max']} meses. Escolha um valor e prazo para ver a simulação completa.</p>
+        <p class="text-slate-400 text-sm mb-8">Taxa média real: {taxa_am_fmt}% a.m. ({taxa_aa_fmt}% a.a.) · Prazo máximo: {dados_banco['prazo_max']} meses. Simule abaixo ou escolha um valor e prazo da tabela.</p>
+
+        {simulador}
 
         <div class="mb-8">{faixa_html}</div>
         {html_serie_banco(historico_cache(), banco, banco_exib, dados_banco['taxa_am'])}
@@ -1389,6 +1466,7 @@ def gerar_hub(categoria, banco, banco_exib, paginas_banco, data_atualizacao):
         <div class="grid sm:grid-cols-2 gap-4">{grade_html}</div>
         <a href="{href_comparador}" class="inline-flex items-center gap-1.5 mt-8 text-xs text-slate-400 hover:text-sky-400 transition-colors">Ver ranking completo de {label_categoria.lower()} {icone('arrow-right')}</a>
         {html_requisitos_aprovacao(categoria, banco_exib)}
+        {html_outros_hubs(categoria, banco)}
         {html_mais_sobre_banco(categoria, banco_exib)}
         {html_como_citar(categoria, banco_exib, url_canonica, data_atualizacao)}
         {faq_html}
@@ -1871,7 +1949,7 @@ def gerar_pagina_metodologia(pasta_saida, data_atualizacao):
     são. Descreve só o que o código faz (ver calcular_cet_veiculo)."""
     url = f"{DOMINIO}/metodologia"
     data_br = date.fromisoformat(data_atualizacao).strftime('%d/%m/%Y')
-    titulo = "Metodologia: de onde vêm as taxas e os cálculos | Datalab Global"
+    titulo = "Metodologia do financiamento de veículos: taxas e contas"
     desc = ("Como a Datalab Global obtém as taxas do Banco Central e calcula parcela, IOF e CET do financiamento de veículos. "
             "O que os números são e o que não são.")
     schema = {"@context": "https://schema.org", "@type": "WebPage", "url": url, "name": titulo, "dateModified": data_atualizacao,
@@ -2007,6 +2085,9 @@ def gerar_paginas_renda(pasta_saida, data_atualizacao):
     head = render_head("Renda para financiar veículo: quanto precisa ganhar",
                        "Renda mínima para financiar carro novo, carro usado e moto, por valor, prazo e entrada, com a taxa mediana dos bancos e o limite de 30% da renda.",
                        url_ind, [schema_bc, schema_faq, schema_webpage(url_ind, "Renda para financiar veículo", "Renda mínima para financiar carro novo, carro usado e moto.", data_atualizacao)])
+    valores_novo = VALORES_POR_CATEGORIA["novo"]
+    simulador_renda = mini_simulador(tipos=tuple(CATEGORIAS), valor=valores_novo[len(valores_novo) // 2], entrada_pct=_entradas_da_categoria("novo")[0],
+                                     mediana=True, destaque="renda", titulo="Calcule a renda para o seu veículo")
     html_ind = f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -2018,6 +2099,7 @@ def gerar_paginas_renda(pasta_saida, data_atualizacao):
         {render_breadcrumb([("Datalab Global", "/"), ("Renda para financiar", None)])}
         <h1 class="font-serif text-2xl sm:text-4xl font-bold mb-4">Renda para financiar um veículo</h1>
         <p class="text-slate-300 text-base font-light leading-relaxed mb-4">Veja a renda familiar mínima para financiar carro novo, carro usado ou moto, por valor do veículo, entrada e prazo, calculada com o limite de 30% da renda e a taxa mediana dos bancos que acompanhamos.</p>
+        {simulador_renda}
         <p class="text-slate-500 text-[11px]">Cálculo: parcela pela Tabela Price dividida por 30%, na taxa mediana dos bancos da categoria que oferecem o prazo (taxas médias contratadas, Banco Central, atualizadas em {data_br}). É uma conta nossa, não é análise de crédito.</p>
         {secoes}
         {faq_html}
@@ -2750,6 +2832,8 @@ def gerar_comparador(categoria, lookup, data_atualizacao):
             <h1 class="font-serif text-2xl sm:text-3xl font-bold">Taxas de financiamento de {nome_cat} por banco em {mes_ano}</h1>
         </div>
         <p class="text-white text-lg font-medium mb-3">{frase_resposta}</p>
+        {mini_simulador(categoria=categoria, valor=valor_referencia, prazo=prazo_referencia)}
+
         <p class="text-slate-400 text-sm mb-8">Posição de cada banco pelo CET, cenário de referência de {formatar_valor_curto(valor_referencia)} em {prazo_referencia} meses.</p>
 
         <section class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-6 mb-6">
@@ -2772,6 +2856,8 @@ def gerar_comparador(categoria, lookup, data_atualizacao):
 
         <div class="grid gap-2">{linhas_lista}</div>
         <p class="mt-6 text-sm text-slate-300">Quer ver outro valor ou prazo? Consulte a <a href="financiamento-veiculos" class="text-sky-400 underline">tabela de financiamento de veículo por valor e prazo</a>.</p>
+
+        {html_particularidades(categoria)}
 
         {html_evolucao_taxas(resumo_hist)}
 
@@ -2955,7 +3041,8 @@ def gerar_indice_comparacao(pasta_saida, data_atualizacao):
         {breadcrumb}
         <h1 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Financiamento de veículo: parcela por valor e prazo</h1>
         <p class="text-slate-400 text-sm mb-2">Menor parcela entre os bancos para cada valor e prazo, em carro novo, carro usado e moto. Escolha um cenário para abrir a simulação com CET e total pago.</p>
-        <p class="text-slate-600 text-[10px] uppercase tracking-widest">Taxas atualizadas em {data_br} · Fonte: Banco Central do Brasil (BACEN)</p>
+        <p class="text-slate-600 text-[10px] uppercase tracking-widest mb-6">Taxas atualizadas em {data_br} · Fonte: Banco Central do Brasil (BACEN)</p>
+        {mini_simulador(tipos=tuple(CATEGORIAS))}
         {"".join(secoes)}
         {_guias_html()}
         {_cta_comparacao("Quer ajuda para escolher?")}
@@ -3334,13 +3421,14 @@ VALORES_SIMULADOR = {
     "moto": {"min": 5_000, "max": 80_000, "passo": 1_000, "padrao": 18_000},
 }
 PRAZO_PADRAO_SIMULADOR = 48
-ASSETS_HOME = (("home.css", "home.css"), ("home.js", "home.js"), ("menu.js", "menu.js"))
+ASSETS_HOME = (("home.css", "home.css"), ("home.js", "home.js"), ("menu.js", "menu.js"), ("mini.css", "mini.css"), ("mini.js", "mini.js"))
 
 
 def _hash_arquivo(caminho):
     import hashlib
     with open(caminho, "rb") as f:
-        return hashlib.sha1(f.read()).hexdigest()[:10]
+        # CRLF vira LF: o mesmo arquivo precisa ter o mesmo resumo no Windows e no CI (Linux)
+        return hashlib.sha1(f.read().replace(b"\r\n", b"\n")).hexdigest()[:10]
 
 
 def copiar_assets_home(pasta_saida):
@@ -3364,6 +3452,13 @@ def dados_simulador_home():
                              for k, v in ordenados]
     return {"entradaMin": {c: entrada_minima(c) for c in CATEGORIAS}, "valores": VALORES_SIMULADOR, "bancos": bancos,
             "periodo": periodo_taxa_bacen() or ""}
+
+
+def mini_simulador(**opcoes):
+    """Mini simulador das páginas internas (mini.py), com as mesmas taxas e a mesma conta da home."""
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
+    return mini.bloco(dados_simulador_home(), calcular_pmt_price, calcular_cet_veiculo, v_css=_hash_arquivo(os.path.join(src, "mini.css")),
+                      v_js=_hash_arquivo(os.path.join(src, "mini.js")), v_calc=VERSAO_BUILD, **opcoes)
 
 
 def padrao_simulador_home():
@@ -3501,7 +3596,11 @@ def gerar_index(data_atualizacao, versoes_assets=None):
 
     schema_breadcrumb = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
-        "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Datalab Global", "item": url_home}],
+        # O Google exige pelo menos 2 itens: com 1 só, o bloco é inválido.
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Datalab Global", "item": "https://www.datalabglobal.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Financiamento de veículos", "item": url_home},
+        ],
     }
     schema_website = {
         "@context": "https://schema.org", "@type": "WebSite",
@@ -3914,7 +4013,7 @@ ARTIGOS_APRENDA += [
         "titulo_pagina": "Quitação antecipada do financiamento de veículo | Datalab Global",
         "meta_description": "Pagar o financiamento do carro ou da moto antes do fim dá direito a abatimento proporcional dos juros. Veja a conta, como pedir e onde reclamar.",
         "resumo_card": "O Código de Defesa do Consumidor garante a redução proporcional dos juros ao quitar antes. Veja a conta com números.",
-        "corpo_html": f'''<p>Quem quita um financiamento antes do fim do contrato não precisa pagar os juros das parcelas que ainda não venceram. O <strong class="text-white">Código de Defesa do Consumidor (Lei 8.078/1990, art. 52, § 2º)</strong> assegura a liquidação antecipada do débito, total ou parcial, com redução proporcional dos juros e demais acréscimos. É o que órgãos de defesa do consumidor, como o <a href="https://proconresponde.sc.gov.br/faq/quero-efetuar-o-pagamento-das-parcelas-de-um-financiamento-antecipadamente-tenho-desconto/" rel="noopener" class="text-sky-400 underline">Procon de Santa Catarina</a>, orientam.</p>
+        "corpo_html": f'''<p>Quem quita um financiamento antes do fim do contrato não precisa pagar os juros das parcelas que ainda não venceram. O <strong class="text-white">Código de Defesa do Consumidor (Lei 8.078/1990, art. 52, § 2º)</strong> assegura a liquidação antecipada do débito, total ou parcial, com redução proporcional dos juros e demais acréscimos. O <a href="https://idec.org.br/consultas/dicas-e-direitos/conheca-seus-direitos-ao-obter-um-credito-ou-financiamento" rel="noopener" class="text-sky-400 underline">Idec</a>, entidade de defesa do consumidor, também lista entre os direitos de quem financia a liquidação antecipada sem cobrança de tarifa.</p>
         <div class="border-t border-white/10 pt-6">
             <h2 class="font-serif text-xl text-white mb-3">A conta, com um exemplo</h2>
             <p>Um financiamento de R$ 40.000 em 48 parcelas, a 2,00% ao mês (taxa ilustrativa), tem parcela de {formatar_reais(_PMT_Q)} pela Tabela Price. Depois de pagar 24 parcelas, faltam 24. Somando-as, seriam {formatar_reais(_RESTANTE_Q)}. Mas o saldo devedor, o valor que o banco realmente emprestou e ainda não recebeu de volta, é de {formatar_reais(_SALDO_Q)}. A diferença, <strong class="text-white">{formatar_reais(_RESTANTE_Q - _SALDO_Q)}</strong>, são juros que só existiriam se você continuasse pagando até o fim.</p>
@@ -3963,7 +4062,7 @@ ARTIGOS_APRENDA += [
         "corpo_html": f'''<p>As taxas que mostramos aqui são <strong class="text-white">médias</strong> contratadas por cada banco, divulgadas pelo Banco Central. A taxa da sua proposta pode ser maior ou menor, porque o banco avalia o risco de cada cliente. Uma das informações usadas é o histórico de crédito, que os birôs resumem em uma nota, o score.</p>
         <div class="border-t border-white/10 pt-6">
             <h2 class="font-serif text-xl text-white mb-3">O que é o Cadastro Positivo</h2>
-            <p>O Cadastro Positivo foi criado pela Lei 12.414/2011 e reúne o histórico de pagamentos dos consumidores. Segundo o <a href="https://www.gov.br/pt-br/noticias/financas-impostos-e-gestao-publica/2020/01/cadastro-positivo-ja-esta-no-ar" rel="noopener" class="text-sky-400 underline">Portal Gov.br</a>, a inclusão é automática, e quem não quiser participar pode pedir a exclusão. Segundo o <a href="https://www.bcb.gov.br/content/publicacoes/Documents/outras_pub_alfa/analise_dos_efeitos_do_cadastro_positivo.pdf" rel="noopener" class="text-sky-400 underline">Banco Central</a>, os gestores de bancos de dados podem informar a nota de crédito, mas o histórico detalhado só pode ser disponibilizado com autorização prévia do consumidor. Sair do cadastro pode deixar os birôs sem dados para calcular a sua nota.</p>
+            <p>O Cadastro Positivo foi criado pela Lei 12.414/2011 e reúne o histórico de pagamentos dos consumidores. Segundo o <a href="https://www.gov.br/pt-br/noticias/financas-impostos-e-gestao-publica/2020/01/cadastro-positivo-ja-esta-no-ar" rel="noopener" class="text-sky-400 underline">Portal Gov.br</a>, a inclusão é automática, e quem não quiser participar pode pedir a exclusão. Pela <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12414.htm" rel="noopener" class="text-sky-400 underline">Lei 12.414/2011</a> (art. 4º), os gestores de bancos de dados podem informar a nota de crédito, mas o histórico detalhado só com autorização prévia e específica do consumidor. Sair do cadastro pode deixar os birôs sem dados para calcular a sua nota.</p>
         </div>
         <div class="border-t border-white/10 pt-6">
             <h2 class="font-serif text-xl text-white mb-3">Quanto a taxa pesa no bolso</h2>
@@ -4299,6 +4398,10 @@ def gerar_headers():
         "/home.js\n"
         "  Cache-Control: public, max-age=31536000, immutable\n\n"
         "/menu.js\n"
+        "  Cache-Control: public, max-age=31536000, immutable\n\n"
+        "/mini.css\n"
+        "  Cache-Control: public, max-age=31536000, immutable\n\n"
+        "/mini.js\n"
         "  Cache-Control: public, max-age=31536000, immutable\n\n"
         "/fonts/*\n"
         "  Cache-Control: public, max-age=31536000, immutable\n\n"
