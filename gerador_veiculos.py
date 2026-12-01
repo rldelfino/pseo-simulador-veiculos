@@ -1896,7 +1896,8 @@ def gerar_paginas_mensais(pasta_saida, data_atualizacao, historico):
             </table>
         </div>
         <p class="text-slate-500 text-[11px] mt-3">* Financiando R$ 50.000 em 48 meses pela Tabela Price, sem IOF, tarifas e seguro, na taxa do mês. Taxa a.a. = taxa mensal composta por 12 meses. Fonte: média contratada, <a href="{FONTE_BACEN_URL}" rel="noopener" class="underline">Banco Central do Brasil</a>; o BACEN publica uma só modalidade para veículos (carro novo, usado e moto). Veja <a href="metodologia" class="underline">como calculamos</a>.</p>
-        <p class="text-slate-400 text-sm mt-6">{vizinhos}</p>
+        <p class="text-slate-400 text-sm mt-6 mb-8">{vizinhos}</p>
+        {mini_simulador(tipos=tuple(CATEGORIAS), titulo="Simule hoje, com as taxas mais recentes")}
         {faq_html}
         <p class="text-slate-400 text-sm mt-10">Simule o seu caso: <a href="{slug_comparador('novo')}" class="text-sky-400 underline">carro novo</a> · <a href="{slug_comparador('usado')}" class="text-sky-400 underline">carro usado</a> · <a href="{slug_comparador('moto')}" class="text-sky-400 underline">moto</a> · <a href="{SLUG_INDICE_MENSAL}" class="text-sky-400 underline">todos os meses</a></p>
         {_cta_comparacao("Quer a menor taxa para o seu caso?")}
@@ -1932,7 +1933,8 @@ def gerar_paginas_mensais(pasta_saida, data_atualizacao, historico):
     <main class="flex-1 max-w-3xl mx-auto px-4 sm:px-6 py-10 w-full">
         <h1 class="font-serif text-2xl sm:text-4xl font-bold mb-4">Taxas de financiamento de veículos mês a mês</h1>
         <p class="text-slate-300 text-base font-light leading-relaxed mb-8">A taxa média efetivamente contratada de cada banco, todo mês, desde {nome_mes(meses[0])}, segundo o Banco Central. Atualizado em {data_br}. Para baixar a série completa, veja os <a href="dados-abertos" class="text-sky-400 underline">dados abertos</a>.</p>
-        <ul class="space-y-3 text-sm">{itens}</ul>
+        {mini_simulador(tipos=tuple(CATEGORIAS), titulo="Simule hoje, com as taxas mais recentes")}
+        <ul class="space-y-3 text-sm mt-8">{itens}</ul>
         <p class="text-slate-400 text-sm mt-10"><a href="metodologia" class="text-sky-400 underline">Metodologia</a> · <a href="financiamento-veiculos" class="text-sky-400 underline">Parcela por valor e prazo</a></p>
     </main>
     {render_footer()}
@@ -3737,8 +3739,21 @@ def _exemplos_guias():
     return _EXEMPLOS_GUIAS
 
 
+def _leia_tambem(slug):
+    """Quatro guias seguintes na ordem de GUIAS_RELACIONADOS (em roda): cada guia recebe link de outros quatro."""
+    por_slug = {a["slug"]: a for a in ARTIGOS_APRENDA}
+    ordem = [sl for sl in GUIAS_RELACIONADOS if sl in por_slug]
+    i = ordem.index(slug) if slug in ordem else -1
+    vizinhos = [ordem[(i + k) % len(ordem)] for k in range(1, 5)]
+    itens = "".join(
+        f'<li><a href="{sl}" class="text-sky-400 underline hover:text-sky-300">{por_slug[sl]["titulo_h1"]}</a></li>'
+        for sl in vizinhos if sl != slug)
+    return ('<section class="mt-10"><h2 class="font-serif text-xl font-bold mb-2">Leia também</h2>'
+            f'<ul class="text-sm space-y-2 list-disc list-inside text-slate-300">{itens}</ul></section>')
+
+
 def gerar_pagina_aprenda(art, data_atualizacao):
-    """Página de conteúdo evergreen (educativo, sem calculadora) —
+    """Página de conteúdo evergreen (educativo; desde 01/12/2026 com o mini simulador depois do texto) —
     segunda camada de profundidade de conteúdo, complementar às páginas
     de cálculo. Achado real (13/set/2026, pedido explícito do usuário
     depois da auditoria de SEO): o site inteiro só tinha página de
@@ -3786,10 +3801,12 @@ def gerar_pagina_aprenda(art, data_atualizacao):
             {bloco_fontes}
         </div>
         <p class="text-xs text-slate-400 mt-4">Texto atualizado em {lastmod.data_br(data_guia_iso)}. Conteúdo educativo da Datalab Global (<a href="/sobre" class="underline">quem somos</a> · <a href="/metodologia" class="underline">como calculamos</a>); não é recomendação de crédito.</p>
+        <div class="mt-8">{mini_simulador(tipos=tuple(CATEGORIAS), titulo="Faça a conta com os seus números")}</div>
         <div class="flex flex-wrap gap-3 mt-8">
             <a href="{art['cta_href']}" class="bg-sky-500 hover:bg-sky-400 text-slate-950 px-6 py-3 rounded-full font-bold text-sm transition-all">{art['cta_texto']}</a>
             <a href="aprenda" class="border border-white/10 hover:border-sky-500/50 px-6 py-3 rounded-full font-bold text-sm transition-all">Ver todos os artigos</a>
         </div>
+        {_leia_tambem(art["slug"])}
     </main>'''
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">

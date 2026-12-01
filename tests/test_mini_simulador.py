@@ -1,4 +1,4 @@
-"""Mini simulador das páginas internas (dez/2026): bancos, comparadores, índice e renda têm campos de verdade; os números do
+"""Mini simulador das páginas internas (dez/2026): bancos, comparadores, índice, renda, taxas e guias têm campos de verdade; os números do
 HTML são os do motor do gerador; o JavaScript chega às mesmas taxas, limites e parcelas."""
 import glob
 import json
@@ -22,7 +22,7 @@ precisa_node = pytest.mark.skipif(not shutil.which("node"), reason="node não in
 
 def _paginas():
     nomes = [os.path.basename(p) for p in glob.glob(os.path.join(PASTA, "*.html"))]
-    return sorted(n for n in nomes if re.match(r"(hub-|comparador-|financiamento-veiculos|renda-para-financiar-)", n))
+    return sorted(n for n in nomes if re.match(r"(hub-|comparador-|financiamento-veiculos|renda-para-financiar-|taxas-financiamento-veiculos|aprenda-)", n))
 
 
 def _ler(nome):
@@ -49,7 +49,7 @@ def _inteiro(texto):
 
 def test_paginas_de_busca_tem_um_simulador():
     paginas = _paginas()
-    assert len(paginas) >= 27
+    assert len(paginas) >= 40
     for nome in paginas:
         html = _ler(nome)
         assert html.count('<section class="mini"') == 1, nome
@@ -100,6 +100,14 @@ def test_paginas_de_banco_se_ligam_entre_si():
             slug = nome[:-5]
             origens = [o for o, html in todas.items() if o != nome and re.search(r'href="/?%s"' % slug, html)]
             assert len(origens) >= 5, (nome, origens)
+
+
+def test_cada_guia_recebe_link_de_outros_quatro():
+    guias = [a["slug"] for a in g.ARTIGOS_APRENDA]
+    blocos = {s: _ler(s + ".html").split("Leia também", 1)[1].split("</section>", 1)[0] for s in guias}
+    for slug in guias:
+        assert 'href="%s"' % slug not in blocos[slug], slug
+        assert sum('href="%s"' % slug in b for b in blocos.values()) == 4, slug
 
 
 def test_comparadores_tem_texto_proprio():
