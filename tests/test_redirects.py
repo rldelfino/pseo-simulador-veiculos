@@ -97,7 +97,7 @@ def test_sem_cadeia_sem_laco_e_nada_do_sitemap_redireciona():
         assert _destino(regras, destino) is None, f"cadeia: {origem} -> {destino} -> {_destino(regras, destino)}"
     with open(os.path.join(SAIDA, "sitemap.xml"), encoding="utf-8") as f:
         urls = re.findall(r"<loc>https://veiculos\.datalabglobal\.com([^<]*)</loc>", f.read())
-    assert len(urls) >= 40
+    assert len(urls) >= 30
     for u in urls:
         caminho = u or "/"
         assert _destino(regras, caminho) is None, f"URL do sitemap redireciona: {caminho}"

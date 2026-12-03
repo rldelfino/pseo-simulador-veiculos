@@ -393,6 +393,16 @@ def categoria_do_hub(categoria):
     return "novo" if categoria == "usado" else categoria
 
 
+# 03/12/2026: os 22 hubs dividiam ~85% do texto entre si (15% exclusivo) e o Google não indexava nenhum. Ficam indexáveis só os
+# dos 5 maiores bancos (os que têm busca de marca: "taxa Itaú moto"); os outros 12 seguem no ar e linkados, com noindex,follow e fora
+# do sitemap. Reversível: basta incluir o banco aqui. Ver datalab-seo/PLANO-SINAL-DE-QUALIDADE-2026-12-03.md.
+HUBS_BANCOS_INDEXAVEIS = ("Caixa", "Banco do Brasil", "Bradesco", "Santander", "Itau")
+
+
+def hub_indexavel(banco):
+    return banco in HUBS_BANCOS_INDEXAVEIS
+
+
 def slug_hub(categoria, banco):
     return f"hub-{slugificar_banco(banco)}-{CATEGORIA_SLUG[categoria_do_hub(categoria)]}"
 
@@ -1447,7 +1457,8 @@ def gerar_hub(categoria, banco, banco_exib, paginas_banco, data_atualizacao):
     }
 
     head = render_head(titulo_pagina, meta_description, url_canonica, [schema_breadcrumb, schema_faq,
-                                                                       schema_webpage(url_canonica, titulo_pagina, meta_description, data_atualizacao)])
+                                                                       schema_webpage(url_canonica, titulo_pagina, meta_description, data_atualizacao)],
+                       robots=None if hub_indexavel(banco) else "noindex,follow")
     breadcrumb = render_breadcrumb([("Datalab Global", "/"), (label_categoria, href_comparador), (banco_exib, None)])
 
     simulador = mini_simulador(categoria=categoria, fixo=banco, tipos=("novo", "usado") if categoria != "moto" else ("moto",))
@@ -4484,7 +4495,8 @@ def gerar_site(pasta_saida='paginas_seo'):
         slug_pagina, html = gerar_hub(categoria, banco, banco_exib, paginas_banco, data_atualizacao)
         with open(os.path.join(pasta_saida, f"{slug_pagina}.html"), "w", encoding="utf-8") as f:
             f.write(corrigir_concordancia(html))
-        urls_sitemap.append(f"{DOMINIO}/{slug_pagina}")
+        if hub_indexavel(banco):
+            urls_sitemap.append(f"{DOMINIO}/{slug_pagina}")
 
     for categoria in CATEGORIAS:
         slug_pagina, html = gerar_comparador(categoria, lookup, data_atualizacao)
