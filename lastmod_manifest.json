@@ -123,52 +123,12 @@
   "hash": "90a26fe1bafeffa0125c744782287e5e8c693f282aa1260965a57c83e82041b3",
   "lastmod": "2026-12-01T13:57:05+00:00"
  },
- "url:https://veiculos.datalabglobal.com/hub-banco-honda-moto": {
-  "hash": "576be49f8ce65ace6dfd5562c6ed38132d133f83c71db992040050019f42596c",
-  "lastmod": "2026-12-01T13:57:05+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-banco-inter-carro-novo": {
-  "hash": "fa5edd2144d2e29627fa55b660052c7a05703ebffa4a879fdc0bf9a6fb89e6c5",
-  "lastmod": "2026-12-01T13:57:04+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-banco-inter-moto": {
-  "hash": "0c6d82e0346b72ef204e230d7ac53b2032d71a9fd0e16b0d5fff5db05c873ea1",
-  "lastmod": "2026-12-01T13:57:05+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-banco-pan-carro-novo": {
-  "hash": "eece82c0f054bcf5f477393c8b7c4d789547b2592e1a7fd96bc4b9c40069cd13",
-  "lastmod": "2026-12-01T13:57:05+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-banco-pan-moto": {
-  "hash": "1656061bb34ca84ead04f8b054a64631fd6a2f1202c6394032c6f1bfaa448fd4",
-  "lastmod": "2026-12-01T13:57:05+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-banco-yamaha-moto": {
-  "hash": "30764dd9fc7132605761d39642265f9f74cf827b83bc1533234aa035a7f65f4a",
-  "lastmod": "2026-12-01T13:57:06+00:00"
- },
  "url:https://veiculos.datalabglobal.com/hub-bradesco-carro-novo": {
   "hash": "6207d0dc5f606abb902a44a446d9013f0257d4fab1dc84a2a43ef12eb58eead3",
   "lastmod": "2026-12-01T13:57:04+00:00"
  },
  "url:https://veiculos.datalabglobal.com/hub-bradesco-moto": {
   "hash": "501c578ef2c57885e1f1829df72f8092e1536dd0e3a0777473f3cbf231281d50",
-  "lastmod": "2026-12-01T13:57:05+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-bv-financeira-carro-novo": {
-  "hash": "c74abb43a960d2c393c87911b660cad013eb47286ff4f47288bfd825b59a0640",
-  "lastmod": "2026-12-01T13:57:04+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-bv-financeira-moto": {
-  "hash": "4554e2b413181ce4865ed2d41aa6c0ef74cfa04531613acd7efb6f7df28f8d3b",
-  "lastmod": "2026-12-01T13:57:05+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-c6-bank-carro-novo": {
-  "hash": "2f3785c7478699a40e7565ea58444de13ea8b07cfffaeb732d4ed7ca930a1204",
-  "lastmod": "2026-12-01T13:57:04+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-c6-bank-moto": {
-  "hash": "d9f87a05fabe748c8e58f62f81729c0df656537f38ad08d1b617b773c2fa7485",
   "lastmod": "2026-12-01T13:57:05+00:00"
  },
  "url:https://veiculos.datalabglobal.com/hub-caixa-carro-novo": {
@@ -185,14 +145,6 @@
  },
  "url:https://veiculos.datalabglobal.com/hub-itau-moto": {
   "hash": "a65cbfac64d2ec0b46c3cdcc1bb29480793b7a315c6f56d6874ce21276a55f6b",
-  "lastmod": "2026-12-01T13:57:05+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-omni-financeira-carro-novo": {
-  "hash": "0b167070bb74501722e470fcc87fff342ee021ee81c625f83283bfc9e79768d4",
-  "lastmod": "2026-12-01T13:57:05+00:00"
- },
- "url:https://veiculos.datalabglobal.com/hub-omni-financeira-moto": {
-  "hash": "b77a76e4ab7525f0863ca6a09fb2e2a93640f88b0c0b4c707a162b22cce08371",
   "lastmod": "2026-12-01T13:57:05+00:00"
  },
  "url:https://veiculos.datalabglobal.com/hub-santander-carro-novo": {

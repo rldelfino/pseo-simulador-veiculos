@@ -381,8 +381,8 @@ def test_workflow_versiona_o_historico_semanal():
 def test_sitemap_so_tem_paginas_de_valor_proprio():
     """Enxugamento (21/11/2026): 49 URLs. Nenhuma URL do sitemap pode ser origem de redirecionamento."""
     urls = re.findall(r"<loc>([^<]+)</loc>", _ler("sitemap.xml"))
-    assert 40 <= len(urls) <= 60
-    assert sum("/hub-" in u for u in urls) == 22
+    assert 30 <= len(urls) <= 60
+    assert sum("/hub-" in u for u in urls) == 10  # 03/12/2026: só os hubs dos 5 maiores bancos (os outros 12: noindex,follow, fora do sitemap)
     assert sum("/comparador-" in u for u in urls) == 3
     assert not any(re.search(r"/financiamento-(carro-novo|carro-usado|moto)-", u) for u in urls)
     assert not any(re.search(r"/renda-para-financiar-(carro|moto)", u) or u.endswith("-carro-usado") and "/hub-" in u for u in urls)

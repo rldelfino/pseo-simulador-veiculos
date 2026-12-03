@@ -31,7 +31,7 @@ def test_sitemap_tem_lastmod_iso_com_hora_e_sem_changefreq_priority():
         xml = f.read()
     assert "<changefreq>" not in xml and "<priority>" not in xml  # o Bing ignora; o Google também
     lms = re.findall(r"<lastmod>([^<]+)</lastmod>", xml)
-    assert len(lms) == xml.count("<loc>") > 40
+    assert len(lms) == xml.count("<loc>") > 30
     assert all(re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+00:00", x) for x in lms)
     assert len(set(lms)) > 1, "todas as URLs com a mesma data = lastmod falso"
 
