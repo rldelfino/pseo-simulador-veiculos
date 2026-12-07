@@ -2,105 +2,9 @@
  "titulo": "Taxas médias de juros do financiamento de veículos por banco (BACEN)",
  "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
  "licenca": "CC BY 4.0",
- "atualizado_em": "2026-11-30",
+ "atualizado_em": "2026-12-07",
  "organizacao": "Datalab Global",
  "dados": [
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "BV Financeira",
-   "taxa_juros_am_pct": 2.21,
-   "taxa_juros_aa_pct": 30.06
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Banco Honda",
-   "taxa_juros_am_pct": 2.26,
-   "taxa_juros_aa_pct": 30.71
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Banco Inter",
-   "taxa_juros_am_pct": 1.41,
-   "taxa_juros_aa_pct": 18.27
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Banco Pan",
-   "taxa_juros_am_pct": 3.0,
-   "taxa_juros_aa_pct": 42.54
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Banco Yamaha",
-   "taxa_juros_am_pct": 2.47,
-   "taxa_juros_aa_pct": 34.04
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Banco do Brasil",
-   "taxa_juros_am_pct": 1.88,
-   "taxa_juros_aa_pct": 25.1
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Bradesco",
-   "taxa_juros_am_pct": 1.62,
-   "taxa_juros_aa_pct": 21.31
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "C6 Bank",
-   "taxa_juros_am_pct": 1.95,
-   "taxa_juros_aa_pct": 26.01
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Caixa",
-   "taxa_juros_am_pct": 1.59,
-   "taxa_juros_aa_pct": 20.77
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Itaú",
-   "taxa_juros_am_pct": 1.96,
-   "taxa_juros_aa_pct": 26.2
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Omni Financeira",
-   "taxa_juros_am_pct": 3.37,
-   "taxa_juros_aa_pct": 48.79
-  },
-  {
-   "mes_referencia": "2024-11",
-   "periodo_inicio": "2024-11-25",
-   "periodo_fim": "2024-11-29",
-   "instituicao": "Santander",
-   "taxa_juros_am_pct": 1.97,
-   "taxa_juros_aa_pct": 26.44
-  },
   {
    "mes_referencia": "2024-12",
    "periodo_inicio": "2024-12-24",
@@ -2300,6 +2204,102 @@
    "instituicao": "Santander",
    "taxa_juros_am_pct": 1.84,
    "taxa_juros_aa_pct": 24.49
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "BV Financeira",
+   "taxa_juros_am_pct": 2.26,
+   "taxa_juros_aa_pct": 30.81
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Banco Honda",
+   "taxa_juros_am_pct": 2.46,
+   "taxa_juros_aa_pct": 33.92
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Banco Inter",
+   "taxa_juros_am_pct": 1.74,
+   "taxa_juros_aa_pct": 23.05
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Banco Pan",
+   "taxa_juros_am_pct": 2.95,
+   "taxa_juros_aa_pct": 41.75
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Banco Yamaha",
+   "taxa_juros_am_pct": 2.58,
+   "taxa_juros_aa_pct": 35.77
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Banco do Brasil",
+   "taxa_juros_am_pct": 1.1,
+   "taxa_juros_aa_pct": 14.09
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Bradesco",
+   "taxa_juros_am_pct": 1.7,
+   "taxa_juros_aa_pct": 22.45
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "C6 Bank",
+   "taxa_juros_am_pct": 1.99,
+   "taxa_juros_aa_pct": 26.74
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Caixa",
+   "taxa_juros_am_pct": 1.01,
+   "taxa_juros_aa_pct": 12.8
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Itaú",
+   "taxa_juros_am_pct": 2.09,
+   "taxa_juros_aa_pct": 28.12
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Omni Financeira",
+   "taxa_juros_am_pct": 3.48,
+   "taxa_juros_aa_pct": 50.68
+  },
+  {
+   "mes_referencia": "2026-11",
+   "periodo_inicio": "2026-11-16",
+   "periodo_fim": "2026-11-23",
+   "instituicao": "Santander",
+   "taxa_juros_am_pct": 1.89,
+   "taxa_juros_aa_pct": 25.21
   }
  ]
 }

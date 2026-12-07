@@ -3,11 +3,11 @@
 Campos para copiar (portal de dados abertos, "Cadastrar conjunto de dados"):
 
 - **Título:** Taxas médias de juros do financiamento de veículos por banco (BACEN)
-- **Descrição:** Taxa média de juros efetivamente contratada no financiamento de veículos (aquisição de veículos, pessoa física, pré-fixada), por banco, ao mês e ao ano, segundo o Banco Central do Brasil. Para cada mês fechado, a última janela de 5 dias úteis divulgada. Cobre 24 meses (nov/24 a out/26) e 12 instituições. O Banco Central publica uma única modalidade para aquisição de veículos (pessoa física, pré-fixada), sem separar carro novo, carro usado e moto: a taxa de cada banco é a mesma série para as três categorias.
+- **Descrição:** Taxa média de juros efetivamente contratada no financiamento de veículos (aquisição de veículos, pessoa física, pré-fixada), por banco, ao mês e ao ano, segundo o Banco Central do Brasil. Para cada mês fechado, a última janela de 5 dias úteis divulgada. Cobre 24 meses (dez/24 a nov/26) e 12 instituições. O Banco Central publica uma única modalidade para aquisição de veículos (pessoa física, pré-fixada), sem separar carro novo, carro usado e moto: a taxa de cada banco é a mesma série para as três categorias.
 - **Organização / publicador:** Datalab Global (Satori Soluções Comerciais LTDA, CNPJ 63.998.502/0001-73)
 - **Licença:** CC BY 4.0
 - **Frequência de atualização:** semanal (série mensal)
-- **Cobertura temporal:** 2024-11-25 a 2026-10-30
+- **Cobertura temporal:** 2024-12-24 a 2026-11-23
 - **Tags:** financiamento de veículos, taxa de juros, CDC, carro, moto, bancos, Banco Central
 - **Recursos (por link, sem upload):**
   - CSV: https://veiculos.datalabglobal.com/dados/taxas-financiamento-veiculos.csv

@@ -5,17 +5,31 @@
   <subtitle>Taxas médias de juros do financiamento de carro novo, carro usado e moto por banco, com dados do Banco Central.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://veiculos.datalabglobal.com/feed.xml" />
   <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/" />
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-07T00:00:00Z</updated>
   <author>
     <name>Datalab Global</name>
     <uri>https://veiculos.datalabglobal.com/sobre</uri>
   </author>
+  <entry>
+    <id>https://veiculos.datalabglobal.com/atualizacoes#2026-12-07</id>
+    <title>Taxas de financiamento de veículos: atualização de 07/12/2026</title>
+    <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/atualizacoes" />
+    <updated>2026-12-07T00:00:00Z</updated>
+    <summary>Atualização de 07/12/2026 frente à de 30/11/2026: maior alta: Omni Financeira (+0,05 p.p., de 3,43% para 3,48% ao mês); maior queda: Banco Yamaha (−0,05 p.p., de 2,63% para 2,58% ao mês).</summary>
+  </entry>
   <entry>
     <id>https://veiculos.datalabglobal.com/atualizacoes#2026-11-30</id>
     <title>Taxas de financiamento de veículos: atualização de 30/11/2026</title>
     <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/atualizacoes" />
     <updated>2026-11-30T00:00:00Z</updated>
     <summary>Atualização de 30/11/2026 frente à de 23/11/2026: maior alta: Santander (+0,09 p.p., de 1,83% para 1,92% ao mês); maior queda: Banco do Brasil (−0,03 p.p., de 1,09% para 1,06% ao mês).</summary>
+  </entry>
+  <entry>
+    <id>https://veiculos.datalabglobal.com/taxas-financiamento-veiculos-novembro-2026</id>
+    <title>Taxas de financiamento de veículos em novembro de 2026</title>
+    <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/taxas-financiamento-veiculos-novembro-2026" />
+    <updated>2026-11-23T00:00:00Z</updated>
+    <summary>Em novembro de 2026, a taxa média contratada no financiamento de veículos foi de 1,01% ao mês (Caixa) a 3,48% (Omni Financeira), com média de 2,10% entre 12 bancos.</summary>
   </entry>
   <entry>
     <id>https://veiculos.datalabglobal.com/atualizacoes#2026-11-23</id>
@@ -93,19 +107,5 @@
     <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/atualizacoes" />
     <updated>2026-10-05T00:00:00Z</updated>
     <summary>Atualização de 05/10/2026 frente à de 28/09/2026: maior alta: Omni Financeira (+0,03 p.p., de 3,33% para 3,36% ao mês); maior queda: Banco do Brasil (−0,59 p.p., de 1,63% para 1,04% ao mês).</summary>
-  </entry>
-  <entry>
-    <id>https://veiculos.datalabglobal.com/taxas-financiamento-veiculos-setembro-2026</id>
-    <title>Taxas de financiamento de veículos em setembro de 2026</title>
-    <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/taxas-financiamento-veiculos-setembro-2026" />
-    <updated>2026-09-30T00:00:00Z</updated>
-    <summary>Em setembro de 2026, a taxa média contratada no financiamento de veículos foi de 1,00% ao mês (Caixa) a 3,32% (Omni Financeira), com média de 2,03% entre 12 bancos.</summary>
-  </entry>
-  <entry>
-    <id>https://veiculos.datalabglobal.com/atualizacoes#2026-09-28</id>
-    <title>Taxas de financiamento de veículos: atualização de 28/09/2026</title>
-    <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/atualizacoes" />
-    <updated>2026-09-28T00:00:00Z</updated>
-    <summary>Atualização de 28/09/2026 frente à de 21/09/2026: maior alta: Banco Yamaha (+0,10 p.p., de 2,56% para 2,66% ao mês); maior queda: Banco do Brasil (−0,04 p.p., de 1,67% para 1,63% ao mês).</summary>
   </entry>
 </feed>
