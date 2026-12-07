@@ -35,8 +35,10 @@ def test_analise_do_mes_bate_com_a_serie_do_banco_central():
     html = _ler("analise-do-mes.html")
     tabela = re.search(r"<tbody>(.*?)</tbody>", html, re.S).group(1)
     achados = 0
+    # a página compara só bancos com dado nos DOIS meses (ex.: o Banco Pan não tem nov/2025 na série do BCB)
+    nos_dois = {r["banco"] for r in linhas if r["mes_referencia"] == ult} & {r["banco"] for r in linhas if r["mes_referencia"] == ant}
     for r in linhas:
-        if r["mes_referencia"] not in (ult, ant):
+        if r["mes_referencia"] not in (ult, ant) or r["banco"] not in nos_dois:
             continue
         v = f"{float(r['taxa_am']):.2f}".replace(".", ",")
         assert f">{v}<" in tabela, (r["banco"], r["mes_referencia"], v)
