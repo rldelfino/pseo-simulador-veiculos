@@ -52,3 +52,7 @@
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-ancestors *; base-uri 'self'; form-action 'none'
   Cache-Control: public, max-age=3600, must-revalidate
+
+# Cópia no endereço padrão do Cloudflare (*.pages.dev) fica fora dos buscadores; o endereço oficial não muda.
+https://:projeto.pages.dev/*
+  X-Robots-Tag: noindex

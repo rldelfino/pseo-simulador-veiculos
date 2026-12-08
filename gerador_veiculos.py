@@ -4466,6 +4466,9 @@ def gerar_headers():
         "  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
         "img-src 'self' data:; connect-src 'none'; frame-ancestors *; base-uri 'self'; form-action 'none'\n"
         "  Cache-Control: public, max-age=3600, must-revalidate\n"
+        "\n# Cópia no endereço padrão do Cloudflare (*.pages.dev) fica fora dos buscadores; o endereço oficial não muda.\n"
+        "https://:projeto.pages.dev/*\n"
+        "  X-Robots-Tag: noindex\n"
     )
 
 
