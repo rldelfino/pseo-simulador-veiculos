@@ -178,6 +178,7 @@ def test_imprensa_tem_numeros_calculados_e_incorporar_tem_codigo_e_iframe():
     assert "Números para citar" in imp and "carro novo de R$ 60 mil em 48 meses" in imp and "CNPJ 63.998.502/0001-73" in imp
     assert re.search(r"taxa média contratada no financiamento de veículos foi de \d+,\d{2}% ao mês", imp)
     inc = open(os.path.join(PASTA_SAIDA, "incorporar.html"), encoding="utf-8").read()
+    assert "rel=&quot;nofollow&quot;" in inc or 'rel="nofollow"&gt;Datalab Global' in inc  # link do widget: exigência do Google
     assert "&lt;iframe src=" in inc and 'src="embed"' in inc and "Simulador por" in inc
 
 
