@@ -2474,7 +2474,8 @@ def gerar_medicao_js(pasta_saida):
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('__SELETOR__');
-    if (a && window.umami) umami.track('cta-financiatudo', { pagina: location.pathname, bloco: bloco(a) });
+    // clique interceptado pelo prefiltro.js não conta: só quem de fato segue para o parceiro
+    if (a && !e.defaultPrevented && window.umami) umami.track('cta-financiatudo', { pagina: location.pathname, bloco: a.getAttribute('data-bloco') || bloco(a) });
   }, true);
   var usou = false;
   document.addEventListener('input', function (e) {
@@ -2489,11 +2490,13 @@ def gerar_medicao_js(pasta_saida):
 
 
 def tags_medicao():
-    """<script> do Umami + medicao.js para o <head> (lista vazia sem UMAMI_WEBSITE_ID)."""
+    """<script>s do <head>: pré-filtro do parceiro (sempre) + Umami e medicao.js (com UMAMI_WEBSITE_ID)."""
+    prefiltro = f'<script defer src="/prefiltro.js?v={VERSAO_BUILD}"></script>'
     if not UMAMI_WEBSITE_ID:
-        return []
+        return [prefiltro]
     host = DOMINIO.replace("https://", "")
     return [f'<script defer src="{UMAMI_SCRIPT}" data-website-id="{UMAMI_WEBSITE_ID}" data-domains="{host}" data-do-not-track="true"></script>',
+            prefiltro,
             f'<script defer src="/medicao.js?v={VERSAO_BUILD}"></script>']
 
 
@@ -3443,7 +3446,7 @@ VALORES_SIMULADOR = {
     "moto": {"min": 5_000, "max": 80_000, "passo": 1_000, "padrao": 18_000},
 }
 PRAZO_PADRAO_SIMULADOR = 48
-ASSETS_HOME = (("home.css", "home.css"), ("home.js", "home.js"), ("menu.js", "menu.js"), ("mini.css", "mini.css"), ("mini.js", "mini.js"))
+ASSETS_HOME = (("home.css", "home.css"), ("home.js", "home.js"), ("menu.js", "menu.js"), ("mini.css", "mini.css"), ("mini.js", "mini.js"), ("prefiltro.js", "prefiltro.js"))
 
 
 def _hash_arquivo(caminho):
