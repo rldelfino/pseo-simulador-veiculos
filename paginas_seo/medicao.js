@@ -7,7 +7,8 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="ftudo.com"], a[href*="financiatudo"]');
-    if (a && window.umami) umami.track('cta-financiatudo', { pagina: location.pathname, bloco: bloco(a) });
+    // clique interceptado pelo prefiltro.js não conta: só quem de fato segue para o parceiro
+    if (a && !e.defaultPrevented && window.umami) umami.track('cta-financiatudo', { pagina: location.pathname, bloco: a.getAttribute('data-bloco') || bloco(a) });
   }, true);
   var usou = false;
   document.addEventListener('input', function (e) {

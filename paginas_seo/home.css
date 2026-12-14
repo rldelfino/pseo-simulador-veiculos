@@ -657,3 +657,10 @@ h3.sub.tx{margin-top:26px}
 #alts{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .prose.flat td:last-child,.prose.flat th:last-child{text-align:right}
 @media(max-width:900px){.resp .res{grid-template-columns:1fr}.resp .big{font-size:clamp(28px,8vw,34px)}}
+
+/* pergunta de interesse antes de ir ao parceiro */
+dialog [hidden]{display:none}
+.quando{border:0;margin:14px 0 8px;padding:0;min-width:0}
+.quando legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.seg.s3 label{font-size:13px;padding:6px 4px;line-height:1.2}

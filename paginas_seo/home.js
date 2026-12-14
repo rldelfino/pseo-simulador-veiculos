@@ -391,7 +391,9 @@
     }, 400);
   }
 
-  async function copiarLink() {
+  async function copiarLink(alvo) {
+    var naTela = alvo === 'q-resposta';
+    var dono = naTela ? $('dlg-confirma') : document.body; // fora do diálogo modal não dá para selecionar
     var url = enderecoDaSimulacao(true);
     var ok = false;
     try { window.history.replaceState(null, '', enderecoDaSimulacao(false)); } catch (e) { /* ignora */ }
@@ -402,15 +404,17 @@
       try {
         var t = document.createElement('textarea');
         t.value = url; t.setAttribute('readonly', ''); t.className = 'sr';
-        document.body.appendChild(t); t.select();
+        dono.appendChild(t); t.select();
         ok = document.execCommand('copy');
-        document.body.removeChild(t);
+        dono.removeChild(t);
       } catch (e) { ok = false; }
     }
-    var msg = $('msg-copiado');
+    var msg = $(naTela ? 'q-resposta' : 'msg-copiado');
     msg.textContent = ok ? 'Link copiado. Quem abrir vê esta mesma simulação.' : 'Não deu para copiar sozinho. O link já está na barra de endereço do navegador.';
-    clearTimeout(timerCopiado);
-    timerCopiado = setTimeout(function () { msg.textContent = ''; }, 4000);
+    if (!naTela) {
+      clearTimeout(timerCopiado);
+      timerCopiado = setTimeout(function () { msg.textContent = ''; }, 4000);
+    }
     evento('copiou-link', { tipo: estado.cat, prazo: estado.prazo });
   }
 
@@ -662,7 +666,7 @@
     });
     ligarPrazo();
     ligarBanco();
-    $('btn-copiar').addEventListener('click', copiarLink);
+    $('btn-copiar').addEventListener('click', function () { copiarLink(); });
 
     if (taxaPropria()) { $('det-taxa').open = true; $('campo-taxa-prop').value = String(estado.taxaProp).replace('.', ','); }
     $('campo-taxa-prop').addEventListener('input', function (e) { estado.taxaProp = lerNumero(e.target.value); mexeuTaxaProp(); desenhar('taxaprop'); });
@@ -688,6 +692,23 @@
     });
     dlg.addEventListener('close', devolverFoco);
     $('btn-voltar').addEventListener('click', fechar);
+    // Só segue para o parceiro quem diz que pretende contratar; quem está só simulando leva o link para voltar depois.
+    var AVISOS = {
+      agora: 'Siga só se quiser receber uma proposta: o próximo passo pede seus dados.',
+      '30dias': 'Siga só se quiser receber uma proposta: o próximo passo pede seus dados.',
+      simulando: 'Sem problema. Guarde o link desta simulação e volte quando for contratar.'
+    };
+    var contadas = {};
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="quando"]'), function (rd) {
+      rd.addEventListener('change', function (e) {
+        var v = e.target.value;
+        $('q-seguir').hidden = v === 'simulando';
+        $('q-copiar').hidden = v !== 'simulando';
+        $('q-resposta').textContent = AVISOS[v];
+        if (!contadas[v]) { contadas[v] = true; evento('intencao-' + v, { prazo: estado.prazo }); }
+      });
+    });
+    $('q-copiar').addEventListener('click', function () { copiarLink('q-resposta'); });
     // Só o clique fora da caixa fecha (o preenchimento interno do diálogo também é o próprio elemento: conferimos pelas coordenadas).
     dlg.addEventListener('click', function (e) {
       if (e.target !== dlg) return;

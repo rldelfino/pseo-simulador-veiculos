@@ -24,7 +24,7 @@
 <meta name="theme-color" content="#020617">
 <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/home.css?v=15c458f13f">
+<link rel="stylesheet" href="/home.css?v=98c63bfff2">
 <link rel="alternate" type="application/atom+xml" title="Taxas de financiamento de veículos" href="/feed.xml">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Datalab Global", "item": "https://www.datalabglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Financiamento de veículos", "item": "https://veiculos.datalabglobal.com/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Datalab Global", "url": "https://veiculos.datalabglobal.com/", "dateModified": "2026-12-07", "publisher": {"@type": "Organization", "@id": "https://www.datalabglobal.com/#organization", "name": "Datalab Global", "url": "https://www.datalabglobal.com/"}}</script>
@@ -34,7 +34,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://veiculos.datalabglobal.com/", "name": "Simulador de Financiamento de Veículos: Carro e Moto", "description": "Compare taxas reais de financiamento de carro novo, usado e moto entre os principais bancos do Brasil, com dados do Banco Central. Simule parcela e CET.", "inLanguage": "pt-BR", "dateModified": "2026-12-07", "isPartOf": {"@type": "WebSite", "url": "https://veiculos.datalabglobal.com/", "name": "Datalab Global"}, "publisher": {"@type": "Organization", "@id": "https://www.datalabglobal.com/#organization", "name": "Datalab Global"}}</script>
 
 <script defer src="https://cloud.umami.is/script.js" data-website-id="ba3c0b88-59e8-47dd-866d-0b05e5e7dae9" data-domains="veiculos.datalabglobal.com" data-do-not-track="true"></script>
-<script defer src="/medicao.js?v=20261207212305"></script></head>
+<script defer src="/prefiltro.js?v=20261214114427"></script>
+<script defer src="/medicao.js?v=20261214114427"></script></head>
 <body>
 <a href="#conteudo" class="skip">Ir para o conteúdo</a>
 <header class="top">
@@ -331,7 +332,16 @@
       <li>Simular aqui não é aprovação e você não é obrigado a contratar.</li>
     </ul>
     <p class="dim">Veja a <a href="https://www.datalabglobal.com/privacidade/">política de privacidade</a> e <a href="/metodologia">como calculamos</a>.</p>
-    <div class="row"><a class="btn" id="a-parceiro" href="https://ftudo.com/rodolfo-financiamento-de-automoveis/" target="_blank" rel="noopener sponsored">Continuar para o parceiro →</a><button type="button" class="ghost" id="btn-voltar">Voltar e ajustar</button></div>
+    <fieldset class="quando">
+      <legend>Quando você pretende contratar?</legend>
+      <div class="seg s3">
+        <input type="radio" name="quando" id="q-agora" value="agora" autocomplete="off"><label for="q-agora">Agora</label>
+        <input type="radio" name="quando" id="q-mes" value="30dias" autocomplete="off"><label for="q-mes">Em até 1 mês</label>
+        <input type="radio" name="quando" id="q-simulando" value="simulando" autocomplete="off"><label for="q-simulando">Só simulando</label>
+      </div>
+    </fieldset>
+    <p class="dim" id="q-resposta" role="status">Escolha uma opção para continuar.</p>
+    <div class="row"><span id="q-seguir" hidden><a class="btn" id="a-parceiro" href="https://ftudo.com/rodolfo-financiamento-de-automoveis/" target="_blank" rel="noopener sponsored">Continuar para o parceiro →</a></span><button type="button" class="btn" id="q-copiar" hidden>Copiar o link da simulação</button><button type="button" class="ghost" id="btn-voltar">Voltar e ajustar</button></div>
   </dialog>
 
 </main>
@@ -356,8 +366,8 @@
   </div>
 </footer>
 <script type="application/json" id="dados-sim">{"entradaMin":{"novo":0.2,"usado":0.3,"moto":0.3},"valores":{"novo":{"min":30000,"max":400000,"passo":5000,"padrao":80000},"usado":{"min":15000,"max":250000,"passo":5000,"padrao":50000},"moto":{"min":5000,"max":80000,"passo":1000,"padrao":18000}},"bancos":{"novo":[{"k":"Caixa","n":"Caixa","am":1.01,"aa":12.8,"pm":60},{"k":"Banco do Brasil","n":"Banco do Brasil","am":1.1,"aa":14.09,"pm":60},{"k":"Bradesco","n":"Bradesco","am":1.7,"aa":22.45,"pm":60},{"k":"Banco Inter","n":"Banco Inter","am":1.74,"aa":23.05,"pm":60},{"k":"Santander","n":"Santander","am":1.89,"aa":25.21,"pm":60},{"k":"C6 Bank","n":"C6 Bank","am":1.99,"aa":26.74,"pm":60},{"k":"Itau","n":"Itaú","am":2.09,"aa":28.12,"pm":60},{"k":"BV Financeira","n":"BV Financeira","am":2.26,"aa":30.81,"pm":60},{"k":"Banco Pan","n":"Banco Pan","am":2.95,"aa":41.75,"pm":60},{"k":"Omni Financeira","n":"Omni Financeira","am":3.48,"aa":50.68,"pm":60}],"usado":[{"k":"Caixa","n":"Caixa","am":1.01,"aa":12.8,"pm":60},{"k":"Banco do Brasil","n":"Banco do Brasil","am":1.1,"aa":14.09,"pm":60},{"k":"Bradesco","n":"Bradesco","am":1.7,"aa":22.45,"pm":60},{"k":"Banco Inter","n":"Banco Inter","am":1.74,"aa":23.05,"pm":60},{"k":"Santander","n":"Santander","am":1.89,"aa":25.21,"pm":60},{"k":"C6 Bank","n":"C6 Bank","am":1.99,"aa":26.74,"pm":60},{"k":"Itau","n":"Itaú","am":2.09,"aa":28.12,"pm":60},{"k":"BV Financeira","n":"BV Financeira","am":2.26,"aa":30.81,"pm":60},{"k":"Banco Pan","n":"Banco Pan","am":2.95,"aa":41.75,"pm":60},{"k":"Omni Financeira","n":"Omni Financeira","am":3.48,"aa":50.68,"pm":60}],"moto":[{"k":"Caixa","n":"Caixa","am":1.01,"aa":12.8,"pm":60},{"k":"Banco do Brasil","n":"Banco do Brasil","am":1.1,"aa":14.09,"pm":60},{"k":"Bradesco","n":"Bradesco","am":1.7,"aa":22.45,"pm":60},{"k":"Banco Inter","n":"Banco Inter","am":1.74,"aa":23.05,"pm":60},{"k":"Santander","n":"Santander","am":1.89,"aa":25.21,"pm":60},{"k":"C6 Bank","n":"C6 Bank","am":1.99,"aa":26.74,"pm":60},{"k":"Itau","n":"Itaú","am":2.09,"aa":28.12,"pm":60},{"k":"BV Financeira","n":"BV Financeira","am":2.26,"aa":30.81,"pm":60},{"k":"Banco Honda","n":"Banco Honda","am":2.46,"aa":33.92,"pm":48},{"k":"Banco Yamaha","n":"Banco Yamaha","am":2.58,"aa":35.77,"pm":48},{"k":"Banco Pan","n":"Banco Pan","am":2.95,"aa":41.75,"pm":60},{"k":"Omni Financeira","n":"Omni Financeira","am":3.48,"aa":50.68,"pm":60}]},"periodo":"16/11 a 23/11/2026"}</script>
-<script defer src="/calculo.js?v=20261207212305"></script>
-<script defer src="/home.js?v=93a377cd6e"></script>
+<script defer src="/calculo.js?v=20261214114427"></script>
+<script defer src="/home.js?v=48ad4fb0c2"></script>
 <script defer src="/menu.js?v=1085df1fd5"></script>
 </body>
 </html>

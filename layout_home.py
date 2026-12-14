@@ -368,6 +368,15 @@ HOME_MAIN = """  <section class="hero">
       <li>Simular aqui não é aprovação e você não é obrigado a contratar.</li>
     </ul>
     <p class="dim">Veja a <a href="https://www.datalabglobal.com/privacidade/">política de privacidade</a> e <a href="/metodologia">como calculamos</a>.</p>
-    <div class="row"><a class="btn" id="a-parceiro" href="@@PARCEIRO@@" target="_blank" rel="noopener sponsored">Continuar para o parceiro →</a><button type="button" class="ghost" id="btn-voltar">Voltar e ajustar</button></div>
+    <fieldset class="quando">
+      <legend>Quando você pretende contratar?</legend>
+      <div class="seg s3">
+        <input type="radio" name="quando" id="q-agora" value="agora" autocomplete="off"><label for="q-agora">Agora</label>
+        <input type="radio" name="quando" id="q-mes" value="30dias" autocomplete="off"><label for="q-mes">Em até 1 mês</label>
+        <input type="radio" name="quando" id="q-simulando" value="simulando" autocomplete="off"><label for="q-simulando">Só simulando</label>
+      </div>
+    </fieldset>
+    <p class="dim" id="q-resposta" role="status">Escolha uma opção para continuar.</p>
+    <div class="row"><span id="q-seguir" hidden><a class="btn" id="a-parceiro" href="@@PARCEIRO@@" target="_blank" rel="noopener sponsored">Continuar para o parceiro →</a></span><button type="button" class="btn" id="q-copiar" hidden>Copiar o link da simulação</button><button type="button" class="ghost" id="btn-voltar">Voltar e ajustar</button></div>
   </dialog>
 """
