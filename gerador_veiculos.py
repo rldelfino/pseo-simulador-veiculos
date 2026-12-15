@@ -3194,7 +3194,8 @@ def gerar_pagina_incorporar(pasta_saida, data_atualizacao):
     url = f"{DOMINIO}/incorporar"
     codigo = (f'<iframe src="{DOMINIO}/embed" title="Simulador de financiamento de veículos" '
               f'width="100%" height="600" style="border:0;max-width:520px" loading="lazy"></iframe>\n'
-              f'<p style="font-size:12px">Simulador por <a href="{DOMINIO}/">Datalab Global</a></p>')
+              # rel="nofollow": o Google pede nofollow em link distribuído dentro de widget (blog, set/2016).
+              f'<p style="font-size:12px">Simulador por <a href="{DOMINIO}/" rel="nofollow">Datalab Global</a></p>')
     codigo_html = codigo.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     perguntas = [
         ("O simulador para incorporar é gratuito?",
