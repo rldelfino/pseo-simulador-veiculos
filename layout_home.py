@@ -115,6 +115,7 @@ HOME_MAIN = """  <section class="hero">
         <div class="inp"><span class="pre">R$</span><input id="campo-valor" type="text" inputmode="numeric" autocomplete="off" value="80.000" class="num"></div>
         <input id="range-valor" type="range" aria-label="Valor do veículo, controle deslizante" min="30000" max="400000" step="5000" value="80000">
         <div class="slabel"><span id="min-valor">R$ 30 mil</span><span id="max-valor">R$ 400 mil</span></div>
+        <div class="hint warn" id="msg-valor" hidden></div>
       </div>
       <div class="f">
         <label for="campo-entrada">Entrada <span id="rot-entrada">20% do valor</span></label>
@@ -161,6 +162,7 @@ HOME_MAIN = """  <section class="hero">
           <div class="kicker" id="r-kicker">Parcela estimada</div>
           <div class="big num"><span id="r-parcela">@@D_PARCELA@@</span> <small>/mês</small></div>
           <div class="dim" id="r-sub">@@D_SUB@@</div>
+          <div class="dim" id="r-custos">@@D_CUSTOS@@</div>
           <hr class="sep">
           <div class="dim lab">Total estimado das parcelas</div>
           <div class="mid num" id="r-total">@@D_TOTAL@@</div>

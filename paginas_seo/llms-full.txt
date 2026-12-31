@@ -1,23 +1,23 @@
 # Datalab Global: simulador de financiamento de veículos (versão completa)
 
-> Simulador e dados abertos de financiamento de carro novo, carro usado e moto no Brasil. Última atualização das taxas: 28/12/2026. Os números abaixo podem ser citados com link para https://veiculos.datalabglobal.com/ (dados sob licença CC BY 4.0).
+> Simulador e dados abertos de financiamento de carro novo, carro usado e moto no Brasil. Última atualização das taxas: 31/12/2026. Os números abaixo podem ser citados com link para https://veiculos.datalabglobal.com/ (dados sob licença CC BY 4.0).
 
 ## O que é e o que não é
 Calcula parcela (Tabela Price), CET estimado e economia de juros com amortização extra. Não é oferta de crédito: as taxas são médias efetivamente contratadas, divulgadas pelo Banco Central (modalidade 401101), e a proposta de cada pessoa depende da análise do banco.
 
-## Taxas usadas nas simulações (média do Banco Central de 07/12 a 11/12/2026; página atualizada em 28/12/2026)
-- Banco do Brasil: taxa de 1,13% ao mês (14,49% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- Caixa: taxa de 1,14% ao mês (14,52% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- Banco Inter: taxa de 1,73% ao mês (22,89% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- Bradesco: taxa de 1,75% ao mês (23,12% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- Santander: taxa de 1,95% ao mês (26,06% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- Itaú: taxa de 1,97% ao mês (26,44% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- C6 Bank: taxa de 1,98% ao mês (26,45% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- BV Financeira: taxa de 2,20% ao mês (29,77% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- Banco Honda: taxa de 2,46% ao mês (33,88% ao ano), prazo de até 48 meses (moto).
-- Banco Yamaha: taxa de 2,70% ao mês (37,66% ao ano), prazo de até 48 meses (moto).
-- Banco Pan: taxa de 2,76% ao mês (38,61% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
-- Omni Financeira: taxa de 3,41% ao mês (49,59% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+## Taxas usadas nas simulações (média do Banco Central de 10/12 a 16/12/2026; página atualizada em 31/12/2026)
+- Caixa: taxa de 1,12% ao mês (14,30% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- Banco do Brasil: taxa de 1,19% ao mês (15,22% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- Bradesco: taxa de 1,75% ao mês (23,16% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- Banco Inter: taxa de 1,78% ao mês (23,56% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- C6 Bank: taxa de 1,95% ao mês (26,12% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- Santander: taxa de 1,96% ao mês (26,21% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- Itaú: taxa de 1,97% ao mês (26,32% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- BV Financeira: taxa de 2,19% ao mês (29,64% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- Banco Honda: taxa de 2,43% ao mês (33,41% ao ano), prazo de até 48 meses (moto).
+- Banco Yamaha: taxa de 2,72% ao mês (37,95% ao ano), prazo de até 48 meses (moto).
+- Banco Pan: taxa de 2,75% ao mês (38,50% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
+- Omni Financeira: taxa de 3,43% ao mês (49,85% ao ano), prazo de até 60 meses (carro novo, carro usado, moto).
 
 ## Taxa média contratada em novembro de 2026 (Banco Central)
 - Menor: Caixa, 1,03% ao mês.
@@ -52,7 +52,7 @@ Calcula parcela (Tabela Price), CET estimado e economia de juros com amortizaç�
 - [Empréstimo para condomínios](https://condominio.datalabglobal.com/): parcela do condomínio e valor por unidade.
 
 ## Como citar
-Datalab Global (https://veiculos.datalabglobal.com/), taxas do Banco Central compiladas em 28/12/2026.
+Datalab Global (https://veiculos.datalabglobal.com/), taxas do Banco Central compiladas em 31/12/2026.
 
 ## Responsável
 Marca de Satori Soluções Comerciais LTDA · CNPJ 63.998.502/0001-73. Contato: contato@datalabglobal.com

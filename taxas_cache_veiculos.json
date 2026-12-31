@@ -1,86 +1,86 @@
 {
   "BV Financeira": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 29.77,
-    "taxa_am": 2.2
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 29.64,
+    "taxa_am": 2.19
   },
   "Banco Honda": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 33.88,
-    "taxa_am": 2.46
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 33.41,
+    "taxa_am": 2.43
   },
   "Banco Inter": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 22.89,
-    "taxa_am": 1.73
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 23.56,
+    "taxa_am": 1.78
   },
   "Banco Pan": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 38.61,
-    "taxa_am": 2.76
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 38.5,
+    "taxa_am": 2.75
   },
   "Banco Yamaha": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 37.66,
-    "taxa_am": 2.7
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 37.95,
+    "taxa_am": 2.72
   },
   "Banco do Brasil": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 14.49,
-    "taxa_am": 1.13
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 15.22,
+    "taxa_am": 1.19
   },
   "Bradesco": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 23.12,
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 23.16,
     "taxa_am": 1.75
   },
   "C6 Bank": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 26.45,
-    "taxa_am": 1.98
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 26.12,
+    "taxa_am": 1.95
   },
   "Caixa": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 14.52,
-    "taxa_am": 1.14
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 14.3,
+    "taxa_am": 1.12
   },
   "Itau": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 26.44,
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 26.32,
     "taxa_am": 1.97
   },
   "Omni Financeira": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 49.59,
-    "taxa_am": 3.41
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 49.85,
+    "taxa_am": 3.43
   },
   "Santander": {
-    "atualizado_em": "2026-12-28",
+    "atualizado_em": "2026-12-31",
     "fonte": "https://www.bcb.gov.br/estatisticas/reporttxjuros?codigoSegmento=1&codigoModalidade=401101",
-    "periodo": "07/12/2026 a 11/12/2026",
-    "taxa_aa": 26.06,
-    "taxa_am": 1.95
+    "periodo": "10/12/2026 a 16/12/2026",
+    "taxa_aa": 26.21,
+    "taxa_am": 1.96
   }
 }
