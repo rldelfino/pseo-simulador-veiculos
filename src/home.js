@@ -456,6 +456,7 @@
 
     $('r-parcela').textContent = brl2(r.parcela);
     $('r-sub').textContent = 'em ' + prazo + ' meses · taxa ' + pct1(tx) + ' a.m.';
+    $('r-custos').textContent = 'Sem IOF nem registro. Se o banco financiar os dois junto, a parcela fica perto de ' + brl2(calcularPmtPrice(r.fin + calcularIofVeiculo(r.fin, prazo) + TARIFA_REGISTRO_CONTRATO, prazo, tx)).replace(' ', '\u00a0') + '.';
     $('r-total').textContent = brl(r.total);
     $('r-cet').textContent = pct1(r.cet) + ' a.a.';
     $('r-resumo').textContent = 'Você financia ' + brl(r.fin) + ' e paga ' + brl(r.total) + ' no total: ' + brl(r.juros) + ' a mais em juros.';
@@ -639,6 +640,7 @@
     estado.pct = D.entradaMin[c];
     if (!bancoSel() && estado.banco !== 'media') estado.banco = 'media';
     $('msg-entrada').hidden = true;
+    $('msg-valor').hidden = true;
   }
 
   function iniciar() {
@@ -646,11 +648,17 @@
     Array.prototype.forEach.call(document.querySelectorAll('input[name="categoria"]'), function (rd) {
       rd.addEventListener('change', function (e) { trocarCategoria(e.target.value); interagiu(); desenhar(); });
     });
+    var msgValor = $('msg-valor');
     ligarCampo('campo-valor', function (v, fim) {
       var L = limiteValor();
+      if (v >= L.min && v <= L.max) msgValor.hidden = true;
       if (v >= L.min || fim) estado.valor = clamp(v > 0 ? v : estado.valor, L.min, L.max);
+      if (!fim || (v >= L.min && v <= L.max)) return;
+      msgValor.hidden = false;
+      msgValor.textContent = v > 0 ? 'Para ' + ROT[estado.cat] + ', este simulador vai de ' + brl(L.min) + ' a ' + brl(L.max) + '. Ajustamos para ' + brl(estado.valor) + '.'
+        : 'Informe o valor do veículo. Mantivemos o valor anterior.';
     }, 'valor');
-    $('range-valor').addEventListener('input', function (e) { estado.valor = Number(e.target.value); interagiu(); desenhar(); });
+    $('range-valor').addEventListener('input', function (e) { msgValor.hidden = true; estado.valor = Number(e.target.value); interagiu(); desenhar(); });
     ligarCampo('campo-entrada', function (v, fim) {
       var msg = $('msg-entrada'), p = v / estado.valor;
       if (p >= entradaMin() && p <= ENTRADA_MAX) { estado.pct = p; msg.hidden = true; return; }

@@ -3685,6 +3685,7 @@ def gerar_index(data_atualizacao, versoes_assets=None):
         "@@D_HINT_BANCO@@": f"Média simples das taxas dos {len(ordenados)} bancos que acompanhamos (Banco Central). Escolha um banco para usar a taxa dele.",
         "@@D_PARCELA@@": "R$ " + _num_br(d["parcela"], 2),
         "@@D_SUB@@": f"em {d['prazo']} meses · taxa {_num_br(d['taxa'], 2)}% a.m.",
+        "@@D_CUSTOS@@": "Sem IOF nem registro. Se o banco financiar os dois junto, a parcela fica perto de R$\u00a0" + _num_br(calcular_pmt_price(d["fin"] + calcular_iof_veiculo(d["fin"], d["prazo"]) + TARIFA_REGISTRO_CONTRATO, d["prazo"], d["taxa"]), 2) + ".",
         "@@D_TOTAL@@": "R$ " + _num_br(d["total"]),
         "@@D_CET@@": _num_br(d["cet"], 2) + "% a.a.",
         "@@D_RESUMO@@": f"Você financia R$ {_num_br(d['fin'])} e paga R$ {_num_br(d['total'])} no total: R$ {_num_br(d['juros'])} a mais em juros.",

@@ -5,11 +5,18 @@
   <subtitle>Taxas médias de juros do financiamento de carro novo, carro usado e moto por banco, com dados do Banco Central.</subtitle>
   <link rel="self" type="application/atom+xml" href="https://veiculos.datalabglobal.com/feed.xml" />
   <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/" />
-  <updated>2026-12-28T00:00:00Z</updated>
+  <updated>2026-12-31T00:00:00Z</updated>
   <author>
     <name>Datalab Global</name>
     <uri>https://veiculos.datalabglobal.com/sobre</uri>
   </author>
+  <entry>
+    <id>https://veiculos.datalabglobal.com/atualizacoes#2026-12-31</id>
+    <title>Taxas de financiamento de veículos: atualização de 31/12/2026</title>
+    <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/atualizacoes" />
+    <updated>2026-12-31T00:00:00Z</updated>
+    <summary>Atualização de 31/12/2026 frente à de 28/12/2026: maior alta: Banco do Brasil (+0,06 p.p., de 1,13% para 1,19% ao mês); maior queda: Banco Honda (−0,03 p.p., de 2,46% para 2,43% ao mês).</summary>
+  </entry>
   <entry>
     <id>https://veiculos.datalabglobal.com/atualizacoes#2026-12-28</id>
     <title>Taxas de financiamento de veículos: atualização de 28/12/2026</title>
@@ -100,12 +107,5 @@
     <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/taxas-financiamento-veiculos-outubro-2026" />
     <updated>2026-10-30T00:00:00Z</updated>
     <summary>Em outubro de 2026, a taxa média contratada no financiamento de veículos foi de 1,02% ao mês (Caixa) a 3,37% (Omni Financeira), com média de 2,07% entre 12 bancos.</summary>
-  </entry>
-  <entry>
-    <id>https://veiculos.datalabglobal.com/atualizacoes#2026-10-26</id>
-    <title>Taxas de financiamento de veículos: atualização de 26/10/2026</title>
-    <link rel="alternate" type="text/html" href="https://veiculos.datalabglobal.com/atualizacoes" />
-    <updated>2026-10-26T00:00:00Z</updated>
-    <summary>Atualização de 26/10/2026 frente à de 19/10/2026: maior alta: Banco Honda (+0,22 p.p., de 2,26% para 2,48% ao mês); maior queda: Banco Inter (−0,09 p.p., de 1,74% para 1,65% ao mês).</summary>
   </entry>
 </feed>
