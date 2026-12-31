@@ -38,3 +38,20 @@
     if (s) s.focus();
   });
 })();
+
+/* Link para um trecho recolhido abre o bloco antes de rolar até ele. */
+(function () {
+  function abrirAlvo(hash) {
+    var el = hash && hash.length > 1 && document.getElementById(hash.slice(1));
+    if (!el) return;
+    var p = el, abriu = false;
+    for (; p; p = p.parentElement) if (p.tagName === 'DETAILS' && !p.open) { p.open = true; abriu = true; }
+    if (abriu) el.scrollIntoView();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"], a[href^="/#"]');
+    if (a) abrirAlvo(a.hash);
+  });
+  window.addEventListener('hashchange', function () { abrirAlvo(location.hash); });
+  abrirAlvo(location.hash);
+})();

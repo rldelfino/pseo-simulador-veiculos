@@ -1,8 +1,8 @@
 /* Simulador de Financiamento de Veículos — Datalab Global. Tema escuro, destaque azul. CSS escrito à mão (sem Tailwind), o gerador copia este arquivo para paginas_seo/home.css.
    Mesmo template do Home Equity (006), Auto Equity (007) e Condomínio (008). Sem atributo style no HTML: barras são SVG e o preenchimento dos controles usa data-p (definido por JS).
    Fontes servidas pelo próprio site (/fonts). Inter e Playfair Display: licença SIL OFL 1.1. */
-@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:optional;src:url('/fonts/inter-latin.woff2') format('woff2')}
-@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600 700;font-display:optional;src:url('/fonts/playfair-display-latin.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/inter-latin.woff2') format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:600 700;font-display:swap;src:url('/fonts/playfair-display-latin.woff2') format('woff2')}
 
 :root{--ac:#0ea5e9;--acsoft:rgba(14,165,233,.10);--acline:rgba(14,165,233,.35);--acink:#031c2b;--aclt:#7dd3fc;
   --bg:#020617;--tx:#f8fafc;--tx2:#a3b1c6;--tx3:#8a99ae;--ln:rgba(255,255,255,.09);--pn:rgba(15,23,42,.55);--pn2:rgba(30,41,59,.45);--warn:#fbbf24}
@@ -664,3 +664,24 @@ dialog [hidden]{display:none}
 .quando legend{font-size:14px;font-weight:700;margin-bottom:8px;padding:0}
 .seg.s3{grid-template-columns:repeat(3,1fr)}
 .seg.s3 label{font-size:13px;padding:6px 4px;line-height:1.2}
+/* Molde único (30/12/2026) */
+body,h1,h2,h3,b,.num{font-variant-numeric:lining-nums}
+.kp{box-shadow:none}
+.det-t{margin:48px 0 2px}
+.mais{background:var(--pn);border-radius:14px;margin-top:10px}
+.mais>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;min-height:56px}
+.mais>summary::-webkit-details-marker{display:none}
+.mais>summary h2{font-family:'Inter',system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;margin:0}
+.mais>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--ac);border-bottom:2px solid var(--ac);transform:rotate(45deg)}
+.mais[open]>summary::after{transform:rotate(225deg)}
+.mais>section{margin:0;padding:4px 20px 22px}
+.mais>section.band::before{display:none}
+.mais>section.fatos{padding-top:18px}
+.mais .fatos-g b{font-size:24px}
+.mais .panel{box-shadow:none}
+.blk.faqs{display:block;max-width:760px;margin-left:auto;margin-right:auto}
+.blk.faqs .split-t{position:static;margin-bottom:12px}
+[aria-labelledby="t-guias"] a.card,[aria-labelledby="t-outros"] a.card{display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+[aria-labelledby="t-guias"] a.card p,[aria-labelledby="t-outros"] a.card p{display:none}
+[aria-labelledby="t-guias"] a.card h3,[aria-labelledby="t-guias"] a.card .go,[aria-labelledby="t-outros"] a.card h3,[aria-labelledby="t-outros"] a.card .go{margin:0}
+[aria-labelledby="t-guias"] h2,[aria-labelledby="t-outros"] h2,.faqs h2{font-size:20px}

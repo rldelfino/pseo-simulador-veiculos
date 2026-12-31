@@ -215,28 +215,8 @@ HOME_MAIN = """  <section class="hero">
   </div>
   <p class="hint kpn" id="k-nota">Estimativa, não é oferta. Taxas dos bancos: Banco Central, semana de @@PERIODO@@.</p>
 
-  <section class="blk" aria-labelledby="t-outros">
-    <h2 id="t-outros">Outros créditos para o seu caso</h2>
-    <div class="cols3">
-      <a class="card" href="https://autoequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="autoequity"><h3>Auto Equity: crédito com veículo em garantia</h3><p>Já tem um carro? Veja a parcela fixa estimada, até 80% do valor do veículo.</p><span class="go">Simular Auto Equity →</span></a>
-      <a class="card" href="https://emprestimo.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="emprestimo"><h3>Empréstimo pessoal com crédito do cartão</h3><p>Precisa de um valor menor? De R$ 300 a R$ 5.000, de 2 a 12 vezes na fatura, com IOF e CET na tela.</p><span class="go">Simular o empréstimo →</span></a>
-      <a class="card" href="https://homeequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="homeequity"><h3>Home Equity: crédito com imóvel em garantia</h3><p>Já tem um imóvel? Veja a parcela estimada, até 60% do valor e até 20 anos.</p><span class="go">Simular Home Equity →</span></a>
-    </div>
-  </section>
-
-  <section class="band fatos" aria-label="Taxas dos bancos que acompanhamos">
-    <div class="fatos-g">
-      <div><b class="num">@@FATO_BANCOS@@</b><span>bancos e financeiras acompanhados</span></div>
-      <div><b class="num">@@FATO_MIN@@</b><span>ao mês, a menor taxa média (@@FATO_MIN_NOME@@)</span></div>
-      <div><b class="num">@@FATO_MAX@@</b><span>ao mês, a maior taxa média (@@FATO_MAX_NOME@@)</span></div>
-      <div><b class="num">R$ 0</b><span>e sem cadastro para simular</span></div>
-    </div>
-    <p class="hint">Taxa média efetivamente contratada, do Banco Central (modalidade aquisição de veículos, pessoa física). Não é taxa de oferta: a sua depende da análise do banco.</p>
-  </section>
-
   <section class="blk" id="comparar" aria-labelledby="t-cmp">
-    <div class="kicker">Comparativo</div>
-    <h2 id="t-cmp">O mesmo financiamento, em cada banco</h2>
+    <h2 id="t-cmp">Comparação entre bancos</h2>
     <p class="lead" id="cm-lead">@@D_CM_LEAD@@</p>
     <div class="panel cmpx">
       <div class="cmleg"><span><s class="cr"></s>Valor financiado</span><span><s class="jr3"></s>Juros pagos até o fim</span></div>
@@ -249,11 +229,11 @@ HOME_MAIN = """  <section class="hero">
     <div class="hint" id="cm-nota">Mesma entrada e mesmo prazo em todos (limitado ao prazo máximo de cada banco). Taxas médias do Banco Central; a sua proposta pode ser diferente. Veja o <a href="@@LINK_COMPARADOR@@" id="a-comparador">comparador de @@CAT_COMPARADOR@@</a>.</div>
   </section>
 
+  <p class="kicker det-t">Detalhes</p>
+  <details class="mais">
+    <summary><h2 id="t-raio">Comprometimento de renda</h2></summary>
   <section class="blk" aria-labelledby="t-raio">
     <div class="raio">
-      <div class="hd">
-        <div><div class="kicker">Raio-X da decisão</div><h2 id="t-raio">Essa parcela cabe no seu mês?</h2></div>
-      </div>
       <div class="mini-in"><label for="campo-conforto">Parcela confortável: quanto cabe por mês?</label><div class="inp"><span class="pre">R$</span><input id="campo-conforto" type="text" inputmode="numeric" autocomplete="off" value="2.000" class="num"><em>/mês</em></div></div>
       <p id="raio-texto">@@D_RAIO@@</p>
       <div class="alts" id="alts"></div>
@@ -268,12 +248,11 @@ HOME_MAIN = """  <section class="hero">
       <div class="hint">Não dizemos qual é “melhor”: depende do que importa para você. A parcela confortável é só uma conta sua; não é análise de crédito.</div>
     </div>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-amort">Amortização antecipada</h2></summary>
   <section class="blk amsec" id="amortizacao" aria-labelledby="t-amort">
-    <div class="kicker">Amortização</div>
-    <h2 id="t-amort">Pagar antes pode poupar milhares de reais</h2>
     <p class="lead amlead">No começo do financiamento, boa parte da parcela é juros. Quando você paga um valor a mais, a dívida em que os juros incidem diminui: você termina antes e paga menos. Veja quanto isso vale no seu cenário.</p>
-
     <div class="split amwhy">
       <div class="split-t">
         <h3 class="sub"><span class="n" aria-hidden="true">1</span>Os juros vêm primeiro</h3>
@@ -288,7 +267,6 @@ HOME_MAIN = """  <section class="hero">
         <div class="eixo"><span>Ano 1</span><span id="amort-ano-fim">Ano 4</span></div>
       </div>
     </div>
-
     <details class="amort amsim" id="det-amsim">
       <summary>Simular: pagar a mais todo mês ou amortizar de uma vez</summary>
     <div class="panel amx">
@@ -311,14 +289,12 @@ HOME_MAIN = """  <section class="hero">
       <div class="amcards" id="am-cartoes"></div>
       <p class="qtxt" id="am-texto"></p>
     </div>
-
     <div class="amdicas">
       <div class="amd"><h4>Prazo ou parcela?</h4><p>Reduzir o prazo costuma poupar mais juros: as últimas parcelas somem. Reduzir a parcela dá folga no orçamento do mês. Pergunte ao banco o que o seu contrato permite.</p></div>
       <div class="amd"><h4>Veja o que o contrato diz</h4><p>O Código de Defesa do Consumidor (art. 52, § 2º) garante a liquidação antecipada com redução proporcional dos juros. Confirme com o banco como pedir, se há tarifa e se o abatimento reduz o prazo ou a parcela. <a href="/aprenda-amortizacao-extra-veiculo">Leia o guia</a>.</p></div>
       <div class="amd"><h4>Compare com outro uso do dinheiro</h4><p>Amortizar equivale a render a taxa da dívida: <b id="am-taxa-aa">@@D_AM_TAXA@@</b> ao ano nesta simulação. Compare com o que o mesmo dinheiro renderia, já descontados impostos, e mantenha uma reserva de emergência. Não é recomendação de investimento.</p></div>
     </div>
     </details>
-
     <details class="amort" id="det-amort">
       <summary>Ver a amortização ano a ano</summary>
       <div class="tw"><table id="tab-amort">
@@ -330,28 +306,47 @@ HOME_MAIN = """  <section class="hero">
       <div class="hint" id="amort-nota">Valores em reais de hoje, sem tarifas nem seguro.</div>
     </details>
   </section>
-
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-taxas">Taxa de financiamento por banco</h2></summary>
   <section class="blk" id="taxas" aria-labelledby="t-taxas">
-    <div class="kicker">Taxas de hoje</div>
-    <h2 id="t-taxas">Taxa de financiamento por banco</h2>
     <p class="lead">Taxa média efetivamente contratada, divulgada pelo Banco Central. O Banco Central não separa carro novo, usado e moto nesta modalidade.</p>
     @@TABELAS_TAXAS@@
   </section>
-
+  <section class="band fatos" aria-label="Taxas dos bancos que acompanhamos">
+    <div class="fatos-g">
+      <div><b class="num">@@FATO_BANCOS@@</b><span>bancos e financeiras acompanhados</span></div>
+      <div><b class="num">@@FATO_MIN@@</b><span>ao mês, a menor taxa média (@@FATO_MIN_NOME@@)</span></div>
+      <div><b class="num">@@FATO_MAX@@</b><span>ao mês, a maior taxa média (@@FATO_MAX_NOME@@)</span></div>
+      <div><b class="num">R$ 0</b><span>e sem cadastro para simular</span></div>
+    </div>
+    <p class="hint">Taxa média efetivamente contratada, do Banco Central (modalidade aquisição de veículos, pessoa física). Não é taxa de oferta: a sua depende da análise do banco.</p>
+  </section>
+  </details>
+  <details class="mais">
+    <summary><h2 id="t-cat">Simulação por tipo de veículo</h2></summary>
   <section class="blk" id="categorias" aria-labelledby="t-cat">
-    <h2 id="t-cat">Compare por tipo de veículo</h2>
     <div class="cols3">@@CARTOES_CATEGORIA@@</div>
     <p class="hint">Prefere ver a parcela direto? Consulte a <a href="/financiamento-veiculos">tabela de financiamento de veículo por valor e prazo</a> ou veja <a href="/atualizacoes">o que mudou nas taxas esta semana</a>.</p>
   </section>
+  </details>
 
   <section class="blk" aria-labelledby="t-guias">
-    <h2 id="t-guias">Entenda antes de decidir</h2>
+    <h2 id="t-guias">Guias</h2>
     <div class="cols3">@@CARTOES_GUIAS@@</div>
+  </section>
+
+  <section class="blk" aria-labelledby="t-outros">
+    <h2 id="t-outros">Outros simuladores de crédito</h2>
+    <div class="cols3">
+      <a class="card" href="https://autoequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="autoequity"><h3>Auto Equity: crédito com veículo em garantia</h3><p>Já tem um carro? Veja a parcela fixa estimada, até 80% do valor do veículo.</p><span class="go">Simular Auto Equity →</span></a>
+      <a class="card" href="https://emprestimo.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="emprestimo"><h3>Empréstimo pessoal com crédito do cartão</h3><p>Precisa de um valor menor? De R$ 300 a R$ 5.000, de 2 a 12 vezes na fatura, com IOF e CET na tela.</p><span class="go">Simular o empréstimo →</span></a>
+      <a class="card" href="https://homeequity.datalabglobal.com/" data-umami-event="outro-credito" data-umami-event-produto="homeequity"><h3>Home Equity: crédito com imóvel em garantia</h3><p>Já tem um imóvel? Veja a parcela estimada, até 60% do valor e até 20 anos.</p><span class="go">Simular Home Equity →</span></a>
+    </div>
   </section>
 
   <section class="blk split faqs" aria-labelledby="t-faq">
     <div class="split-t">
-      <div class="kicker">Dúvidas</div>
       <h2 id="t-faq">Perguntas frequentes</h2>
     </div>
     <div class="faq">@@FAQ@@</div>
