@@ -21,6 +21,10 @@ FALHAS = []
 LIXO = ["abc", "", "0", "-5", "9999999999", "1e9", "  ", "R$ 12,5", "0,0001", "٣"]
 
 
+# Os blocos 'Detalhes' da home vêm fechados; os testes abrem todos ao carregar.
+ABRIR_DETALHES = "addEventListener('DOMContentLoaded',()=>document.querySelectorAll('details.mais').forEach(d=>d.open=true))"
+
+
 def num(texto):
     t = re.sub(r"[^\d,]", "", texto.replace(".", ""))
     return float(t.replace(",", ".")) if t else 0.0
@@ -77,6 +81,7 @@ def passo_confere(pg, tag, modelo, i):
 
 def sessao(nav, nome, base, largura, rnd, n):
     ctx = nav.new_context(viewport={"width": largura, "height": 900})
+    ctx.add_init_script(ABRIR_DETALHES)
     pg = ctx.new_page()
     erros_console = []
     pg.on("console", lambda m: erros_console.append(m.text) if m.type == "error" else None)
