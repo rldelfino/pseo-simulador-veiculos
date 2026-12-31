@@ -112,10 +112,10 @@ def rodar(nav, nome_nav, base, largura):
     # banco pela lista: taxa do banco; CET do mesmo banco aparece igual no comparativo
     pg.click("#btn-banco")
     confere(tag + "lista de bancos", pg.locator("#lista-banco li").count() == 11)
-    pg.click("#lista-banco-op-1")  # menor taxa (Caixa)
-    caixa = bv.BANCOS_VEICULOS["Caixa"]["taxa_am"]
-    r = esperado(120_000, 0.20, 60, caixa)
-    confere(tag + "taxa da Caixa", centavos(pg.inner_text("#r-parcela")) == round(r["parcela"] * 100), pg.inner_text("#r-parcela"))
+    pg.click("#lista-banco-op-1")  # menor taxa do mês (a lista é ordenada pela taxa, que o robô atualiza)
+    menor = min(x["taxa_am"] for x in bv.BANCOS_VEICULOS.values())
+    r = esperado(120_000, 0.20, 60, menor)
+    confere(tag + "taxa do banco mais barato", centavos(pg.inner_text("#r-parcela")) == round(r["parcela"] * 100), pg.inner_text("#r-parcela"))
     confere(tag + "linha selecionada no comparativo", pg.locator("#cm-linhas .mrow.us").count() == 1)
     linha = pg.inner_text("#cm-linhas .mrow.us")
     confere(tag + "CET da linha bate", f"{r['cet']:.2f}".replace(".", ",") in linha, linha.replace("\n", " "))
